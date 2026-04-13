@@ -6,13 +6,13 @@ The original mod has ~70k subscribers and is the most popular scripted MTG table
 
 ## What's fixed
 
-- **Undo/Rewind no longer breaks game state** — life totals, commander tax, commander damage, energy, poison, and experience counters all persist correctly through undo. This was caused by a save/load variable mismatch in all 8 Command Zone scripts.
-- **Deck import commands no longer crash on network errors** — the Scryfall `legal`, `legalities`, `rules`, and `text` commands now handle network failures gracefully instead of crashing.
-- **Deck/Draft/Cube Importer no longer crashes for unseated players** — the hand position is now checked before being used.
+- **Undo/Rewind no longer breaks game state** — life totals, commander tax, commander damage, energy, poison, and experience counters all persist correctly through undo. Previously, using undo would permanently break all counter buttons until the table was reloaded.
+- **Deck import commands no longer jam the queue** — the Scryfall `legal`, `legalities`, `rules`, and `text` commands now handle network failures gracefully. Previously, a network error would stall the import queue, making all subsequent Scryfall commands unresponsive.
+- **Deck/Draft/Cube Importer shows a proper error for unseated players** — previously gave a cryptic red error instead of the intended "You need to take a seat" message.
 - **Phasing tooltip now displays** — was incorrectly nested inside the rotation parameter.
-- **Encoder module nil crashes fixed** — Keywords, Scry, Color Module, and Menu all handle missing data gracefully instead of crashing.
+- **Fewer red script errors during play** — Keywords, Scry, and Menu modules handle missing data gracefully instead of showing error messages when the Encoder is momentarily unavailable.
 - **24 dead code assignments cleaned up** — duplicate `color` keys in button constructors across avatar, loyalty, and turn counter scripts.
-- **Missing object logging** — all 36 GUID lookups in the Global script now log errors instead of silently storing nil.
+- **Missing object logging** — all 36 GUID lookups in the Global script now log errors at load time instead of silently failing.
 
 ## Features
 
