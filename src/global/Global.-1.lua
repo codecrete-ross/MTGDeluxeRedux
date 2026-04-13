@@ -2,6 +2,12 @@
 -- 0=off, 1=error, 2=warn, 3=info, 4=debug
 LOG_LEVEL = 1
 
+-- Roll for starting player state
+CLOCKWISE_ORDER = {'White', 'Blue', 'Green', 'Red'}
+rollSeatedColors = {}
+rollPickSlotMap = {}
+rollWinnerColor = nil
+
 function log_msg(level, tag, msg)
   if level <= LOG_LEVEL then
     local prefix = ({"[ERROR]","[WARN]","[INFO]","[DEBUG]"})[level]
@@ -32,17 +38,20 @@ function onload()
     end
   end,5)
 
-  -- flip hands on load
+  -- flip cards in play zones on load (skip hand zones — TTS preserves hand card orientation)
   Hands.disable_unused=false
   Wait.condition(function()
     local Zones=Encoder.call("APIlistZones",{})
     for guid,zone in pairs(Zones) do
-      local objs=getObjectFromGUID(guid).getObjects()
-      for _,obj in pairs(objs) do
-        if obj.type=='Card' then
-          local rot=obj.getRotation()
-          rot[3]=180
-          obj.setRotation(rot)
+      local zoneObj = getObjectFromGUID(guid)
+      if zoneObj ~= nil and zoneObj.type ~= 'Hand' then
+        local objs = zoneObj.getObjects()
+        for _,obj in pairs(objs) do
+          if obj.type=='Card' then
+            local rot=obj.getRotation()
+            rot[3]=180
+            obj.setRotation(rot)
+          end
         end
       end
     end
@@ -2155,6 +2164,149 @@ end
 
 --------------------------------- CHAT COMMANDS --------------------------------
 -- manage turns through chat commands
+function rollForFirst(pl)
+  if not pl.host then
+    pl.broadcast('Only the host can roll for starting player.', {1, 0.3, 0.3})
+    return
+  end
+  rollSeatedColors = {}
+  for _, c in ipairs(CLOCKWISE_ORDER) do
+    if Player[c].seated then
+      table.insert(rollSeatedColors, c)
+    end
+  end
+  if #rollSeatedColors < 2 then
+    pl.broadcast('Need at least 2 seated players to roll.', {1, 0.3, 0.3})
+    return
+  end
+  UI.setAttribute('RollConfirmPanel', 'visibility', pl.color)
+  UI.setAttribute('RollConfirmPanel', 'active', 'True')
+end
+
+function rollConfirmCancel(player)
+  UI.setAttribute('RollConfirmPanel', 'active', 'False')
+  UI.setAttribute('RollConfirmPanel', 'visibility', '')
+end
+
+function rollConfirmOkay(player)
+  UI.setAttribute('RollConfirmPanel', 'active', 'False')
+  UI.setAttribute('RollConfirmPanel', 'visibility', '')
+  performRolls()
+end
+
+function performRolls()
+  math.randomseed(os.time())
+  local rolls = {}
+  for _, c in ipairs(rollSeatedColors) do
+    rolls[c] = math.random(1, 20)
+  end
+  local resultStr = 'Roll results:'
+  for _, c in ipairs(rollSeatedColors) do
+    local hex = Color[c]:toHex()
+    local name = Player[c].steam_name or c
+    resultStr = resultStr .. '\n[' .. hex .. ']' .. name .. '[-]: ' .. rolls[c]
+  end
+  broadcastToAll(resultStr, {0.7, 0.7, 0.7})
+  local maxRoll = 0
+  for _, c in ipairs(rollSeatedColors) do
+    if rolls[c] > maxRoll then maxRoll = rolls[c] end
+  end
+  local winners = {}
+  for _, c in ipairs(rollSeatedColors) do
+    if rolls[c] == maxRoll then
+      table.insert(winners, c)
+    end
+  end
+  if #winners > 1 then
+    local tiedNames = ''
+    for i, c in ipairs(winners) do
+      if i > 1 then tiedNames = tiedNames .. ', ' end
+      tiedNames = tiedNames .. '[' .. Color[c]:toHex() .. ']' .. (Player[c].steam_name or c) .. '[-]'
+    end
+    broadcastToAll('Tie between ' .. tiedNames .. '! Re-rolling...', {1, 0.85, 0.3})
+    rollSeatedColors = winners
+    Wait.time(performRolls, 1.5)
+    return
+  end
+  rollWinnerColor = winners[1]
+  rollSeatedColors = {}
+  for _, c in ipairs(CLOCKWISE_ORDER) do
+    if Player[c].seated then
+      table.insert(rollSeatedColors, c)
+    end
+  end
+  local winnerName = Player[rollWinnerColor].steam_name or rollWinnerColor
+  local winnerHex = Color[rollWinnerColor]:toHex()
+  broadcastToAll('[' .. winnerHex .. ']' .. winnerName .. '[-] wins the roll!', {0.7, 0.7, 0.7})
+  showPickPanel()
+end
+
+function showPickPanel()
+  rollPickSlotMap = {}
+  for i, c in ipairs(rollSeatedColors) do
+    local btnId = 'rollPick' .. (i - 1)
+    local name = Player[c].steam_name or c
+    rollPickSlotMap[i - 1] = c
+    UI.setAttribute(btnId, 'text', name)
+    UI.setAttribute(btnId, 'active', 'True')
+  end
+  for i = #rollSeatedColors, 3 do
+    local btnId = 'rollPick' .. i
+    UI.setAttribute(btnId, 'active', 'False')
+    UI.setAttribute(btnId, 'text', '')
+  end
+  UI.setAttribute('RollPickPanel', 'visibility', rollWinnerColor)
+  UI.setAttribute('RollPickPanel', 'active', 'True')
+end
+
+function rollPickCancel(player)
+  UI.setAttribute('RollPickPanel', 'active', 'False')
+  UI.setAttribute('RollPickPanel', 'visibility', '')
+  rollWinnerColor = nil
+end
+
+function rollPickPlayer(player, value, id)
+  if player.color ~= rollWinnerColor then return end
+  UI.setAttribute('RollPickPanel', 'active', 'False')
+  UI.setAttribute('RollPickPanel', 'visibility', '')
+  local slotIndex = tonumber(id:sub(-1))
+  local chosenColor = rollPickSlotMap[slotIndex]
+  if chosenColor == nil then return end
+  local turnOrder = buildClockwiseOrder(chosenColor)
+  Turns.enable = true
+  Turns.order = turnOrder
+  Turns.turn_color = turnOrder[1]
+  local orderStr = ''
+  for i, c in ipairs(turnOrder) do
+    if i > 1 then orderStr = orderStr .. ' -> ' end
+    local name = Player[c].steam_name or c
+    orderStr = orderStr .. '[' .. Color[c]:toHex() .. ']' .. name .. '[-]'
+  end
+  local chosenName = Player[chosenColor].steam_name or chosenColor
+  local chosenHex = Color[chosenColor]:toHex()
+  broadcastToAll('[' .. chosenHex .. ']' .. chosenName .. '[-] goes first! Turn order: ' .. orderStr, {0.7, 0.7, 0.7})
+  rollWinnerColor = nil
+end
+
+function buildClockwiseOrder(startColor)
+  local startIdx = nil
+  for i, c in ipairs(CLOCKWISE_ORDER) do
+    if c == startColor then
+      startIdx = i
+      break
+    end
+  end
+  local order = {}
+  for offset = 0, 3 do
+    local idx = ((startIdx - 1 + offset) % 4) + 1
+    local c = CLOCKWISE_ORDER[idx]
+    if Player[c].seated then
+      table.insert(order, c)
+    end
+  end
+  return order
+end
+
 function onChat(message, pl)
   local message = string.lower(message):gsub('%p','')
   if message=='promote me' and pl.steam_id=='76561197968157267' then
@@ -2186,6 +2338,10 @@ function onChat(message, pl)
         -- return false
       end
     end
+  end
+  if message == 'roll for first' then
+    rollForFirst(pl)
+    return false
   end
 end
 

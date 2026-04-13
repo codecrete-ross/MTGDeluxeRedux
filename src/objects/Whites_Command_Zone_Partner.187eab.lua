@@ -26,8 +26,8 @@ function onLoad(saved_data)
         value12 = loaded_data[12]
     else
         --Set up information for if there is no saved saved data
-        value1 = 2
-        value2 = 2
+        value1 = 0
+        value2 = 0
         value3 = 0
         value4 = 0
         value5 = 0

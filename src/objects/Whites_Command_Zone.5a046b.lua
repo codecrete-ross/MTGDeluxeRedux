@@ -23,7 +23,7 @@ function onLoad(saved_data)
     else
         --Set up information for if there is no saved saved data
         value1 = 40
-        value2 = 2
+        value2 = 0
         value3 = 0
         value4 = 0
         value5 = 0

@@ -277,6 +277,54 @@
     />
 </Panel>
 
+<!-- Roll for Starting Player: Confirmation -->
+<Panel id="RollConfirmPanel" width="300" height="200" rectAlignment="MiddleCenter"
+    showAnimation="FadeIn" hideAnimation="FadeOut"
+    returnToOriginalPositionWhenReleased="false" allowDragging="true"
+    color="rgba(0.1,0.1,0.1,1)" visibility="" active="False">
+    <Text offsetXY="0 -10" fontSize="32" color="rgb(1,1,1)"
+        text="Roll for starting
+player?" alignment="UpperCenter" />
+    <Button onClick="rollConfirmOkay" offsetXY="50 10" text="&#x2713;"
+        rectAlignment="LowerCenter" width="80" height="80" fontSize="60"
+        textColor="rgb(0,0.6,0)" textAlignment="MiddleCenter"
+        colors="rgb(0.25,0.25,0.25)|rgb(0.35,0.35,0.35)|rgb(0.5,0.5,0.5)|rgb(0.5,0.5,0.5)" />
+    <Button onClick="rollConfirmCancel" offsetXY="-50 10" text="&#x2717;"
+        rectAlignment="LowerCenter" width="80" height="80" fontSize="60"
+        textColor="rgb(1,0,0)" textAlignment="MiddleCenter"
+        colors="rgb(0.25,0.25,0.25)|rgb(0.35,0.35,0.35)|rgb(0.5,0.5,0.5)|rgb(0.5,0.5,0.5)" />
+</Panel>
+
+<!-- Roll for Starting Player: Pick Who Goes First -->
+<Panel id="RollPickPanel" width="300" height="400" rectAlignment="MiddleCenter"
+    showAnimation="FadeIn" hideAnimation="FadeOut"
+    returnToOriginalPositionWhenReleased="false" allowDragging="true"
+    color="rgba(0.1,0.1,0.1,1)" visibility="" active="False">
+    <Text offsetXY="0 -10" fontSize="26" color="rgb(1,1,1)"
+        text="You won the roll!
+Who goes first?" alignment="UpperCenter" />
+    <Button onClick="rollPickCancel" offsetXY="-5 -5" text="X"
+        rectAlignment="UpperRight" width="25" height="25"
+        textColor="#FFFFFF" textAlignment="MiddleCenter"
+        color="#990000" />
+    <Button id="rollPick0" onClick="rollPickPlayer" offsetXY="0 -30" width="220" height="40"
+        fontSize="22" textColor="rgb(1,1,1)" textAlignment="MiddleCenter"
+        colors="rgb(0.25,0.25,0.25)|rgb(0.35,0.35,0.35)|rgb(0.5,0.5,0.5)|rgb(0.5,0.5,0.5)"
+        text="" active="False" />
+    <Button id="rollPick1" onClick="rollPickPlayer" offsetXY="0 -75" width="220" height="40"
+        fontSize="22" textColor="rgb(1,1,1)" textAlignment="MiddleCenter"
+        colors="rgb(0.25,0.25,0.25)|rgb(0.35,0.35,0.35)|rgb(0.5,0.5,0.5)|rgb(0.5,0.5,0.5)"
+        text="" active="False" />
+    <Button id="rollPick2" onClick="rollPickPlayer" offsetXY="0 -120" width="220" height="40"
+        fontSize="22" textColor="rgb(1,1,1)" textAlignment="MiddleCenter"
+        colors="rgb(0.25,0.25,0.25)|rgb(0.35,0.35,0.35)|rgb(0.5,0.5,0.5)|rgb(0.5,0.5,0.5)"
+        text="" active="False" />
+    <Button id="rollPick3" onClick="rollPickPlayer" offsetXY="0 -165" width="220" height="40"
+        fontSize="22" textColor="rgb(1,1,1)" textAlignment="MiddleCenter"
+        colors="rgb(0.25,0.25,0.25)|rgb(0.35,0.35,0.35)|rgb(0.5,0.5,0.5)|rgb(0.5,0.5,0.5)"
+        text="" active="False" />
+</Panel>
+
 <!-- Scryfall search bar -->
 <Defaults>
     <Panel class="WindowBorder" color="#8F8478" outline="#635351" outlineSize="2 -2" />

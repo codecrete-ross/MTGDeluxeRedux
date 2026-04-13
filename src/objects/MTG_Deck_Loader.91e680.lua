@@ -41,6 +41,26 @@ SIDEBOARD_POSITION_OFFSET = {-1.47, 1, 0.1286}
 COMMANDER_POSITION_OFFSET = {0.7286, 1, -0.8257}
 TOKENS_POSITION_OFFSET = {-0.7286, 1, -0.8257}
 
+CHARACTER_GUIDS = {
+    Blue = 'aa5a55', Red = 'b99233', Green = '5c6bc5', White = 'd2803f',
+}
+
+COMMAND_ZONE_GUIDS = {
+    Blue  = {standard = '8a7324', partner = '33a8d8', bag = '8b4689'},
+    Green = {standard = '5667d8', partner = '26f103', bag = 'e8f4aa'},
+    Red   = {standard = 'd3458b', partner = '63026f', bag = 'af35b8'},
+    White = {standard = '5a046b', partner = '187eab', bag = '8b403a'},
+}
+
+LIBRARY_ZONE_GUIDS = {
+    Blue = 'c04462', Green = '033b34', Red = '2365d0', White = '166036',
+}
+
+PLAYER_ROTATION = {
+    Blue = {0, 0, 0}, Green = {0, 0, 0},
+    Red = {0, 180, 0}, White = {0, 180, 0},
+}
+
 -- pieHere, swapped for "my" cardBack
 DEFAULT_CARDBACK = "http://cloud-3.steamusercontent.com/ugc/1647720103762682461/35EF6E87970E2A5D6581E7D96A99F8A575B7A15F/"
 DEFAULT_LANGUAGE = "en"
@@ -193,10 +213,12 @@ end
 -- Spawns a deck named [name] containing the given [cards] at [position].
 -- Deck will be face down if [flipped].
 -- Calls [onFullySpawned] when the object is spawned.
-local function spawnDeck(cards, name, position, flipped, onFullySpawned, onError)
+local function spawnDeck(cards, name, position, flipped, onFullySpawned, onError, rotationOverride)
 
     local rotation
-    if flipped then
+    if rotationOverride then
+        rotation = rotationOverride
+    elseif flipped then
         rotation = vecSum(self.getRotation(), {0, 0, 180})
     else
         rotation = self.getRotation()
@@ -258,12 +280,11 @@ local function spawnDeck(cards, name, position, flipped, onFullySpawned, onError
     end
 
     if #cardObjects==1 then
-        spawnDat={
+        deckObject = spawnObjectData({
             data = cardObjects[1],
             position = position,
             rotation = rotation,
-        }
-        spawnObjectData(spawnDat)
+        })
     elseif #cardObjects>1 then
         local deckDat={
             Transform={posX=0,posY=0,posZ=0,rotX=0,rotY=0,rotZ=0,scaleX=1,scaleY=1,scaleZ=1},
@@ -907,6 +928,62 @@ local function loadDeck(cardIDs, deckName, onComplete, onError)
                 end
             end
 
+            -- Auto-setup command zone for commander decks
+            local commanderRotation = nil
+            local czInfo = COMMAND_ZONE_GUIDS[playerColor]
+
+            if #commander > 0 and czInfo then
+                local needPartner = (#commander >= 2)
+                local standardCZ = getObjectFromGUID(czInfo.standard)
+                local partnerCZ = getObjectFromGUID(czInfo.partner)
+                local bag = getObjectFromGUID(czInfo.bag)
+
+                -- Stash character piece into the CZ bag (recoverable)
+                local charGUID = CHARACTER_GUIDS[playerColor]
+                local charPiece = charGUID and getObjectFromGUID(charGUID)
+                local charPos, charRot
+                if charPiece then
+                    charPos = charPiece.getPosition()
+                    charRot = charPiece.getRotation()
+                    if bag then bag.putObject(charPiece) end
+                end
+
+                if needPartner and standardCZ and not partnerCZ then
+                    -- Auto-swap: stash standard CZ, take partner CZ out
+                    local pos = standardCZ.getPosition()
+                    local rot = standardCZ.getRotation()
+                    if bag then
+                        bag.putObject(standardCZ)
+                        bag.takeObject({guid=czInfo.partner, position=pos, rotation=rot, smooth=false})
+                    end
+                    commanderPosition = pos + Vector(0, 0.5, 0)
+                    commanderRotation = rot
+                elseif standardCZ or partnerCZ then
+                    -- CZ already on board, use its position
+                    local activeCZ = standardCZ or partnerCZ
+                    commanderPosition = activeCZ.getPosition() + Vector(0, 0.5, 0)
+                    commanderRotation = activeCZ.getRotation()
+                elseif charPos and bag then
+                    -- First import: take CZ from bag, place where character was
+                    local czKey = needPartner and 'partner' or 'standard'
+                    bag.takeObject({guid=czInfo[czKey], position=charPos, rotation=charRot, smooth=true})
+                    commanderPosition = charPos + Vector(0, 0.5, 0)
+                    commanderRotation = charRot
+                end
+            end
+
+            -- Auto-place main deck on player's library zone
+            local maindeckRotation = nil
+            local libGUID = LIBRARY_ZONE_GUIDS[playerColor]
+            if libGUID then
+                local libZone = getObjectFromGUID(libGUID)
+                if libZone then
+                    local pos = libZone.getPosition()
+                    maindeckPosition = Vector(pos.x, 2, pos.z)
+                    maindeckRotation = PLAYER_ROTATION[playerColor]
+                end
+            end
+
             printInfo("Spawning deck...")
 
             local sem = 5
@@ -915,13 +992,15 @@ local function loadDeck(cardIDs, deckName, onComplete, onError)
             local flipped=false
 
             spawnDeck(maindeck, deckName .. "\n[i]Maindeck[/i]", maindeckPosition, flipped,
-                function() -- onSuccess
+                function(deck) -- onSuccess
+                    if deck and deck.shuffle then deck.shuffle() end
                     decSem()
                 end,
                 function(e) -- onError
                     printErr(e)
                     decSem()
-                end
+                end,
+                maindeckRotation
             )
 
             spawnDeck(doubleface, deckName .. "\n[i]Double Face Cards[/i]", doublefacePosition, flipped,
@@ -951,7 +1030,8 @@ local function loadDeck(cardIDs, deckName, onComplete, onError)
                 function(e) -- onError
                     printErr(e)
                     decSem()
-                end
+                end,
+                commanderRotation
             )
 
             spawnDeck(tokens, deckName .. "\n[i]Tokens[/i]", tokensPosition, flipped,
