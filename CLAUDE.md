@@ -1,4 +1,6 @@
-# MTG Deluxe Table — Fork
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## What this is
 A fork of "MTG Deluxe Table [Scripted]" (Steam Workshop ID `2688047075`) by Malixx — a scripted Magic: The Gathering table for Tabletop Simulator. The original mod has ~70k subscribers but has been abandoned since December 2021.
@@ -21,18 +23,25 @@ The mod has systemic bugs, primarily around **Undo/Rewind breaking game state** 
 - `tools/extract_scripts.py` — extracts Lua/XML from JSON save into `src/`
 - `tools/embed_scripts.py` — re-embeds `src/` files back into a JSON save for publishing
 
-## Workflow
+## Build commands
 ```bash
-# Full pipeline: lint + check duplicates + build + deploy to TTS
-bash build.sh ship
-
-# Or run individual steps:
+bash build.sh ship         # Full pipeline: lint + check-dupes + build + deploy
 bash build.sh lint         # Static analysis (selene)
 bash build.sh check-dupes  # Verify duplicate files are consistent
 bash build.sh build        # Embed scripts into build/output.json
 bash build.sh deploy       # Copy to TTS Mods folder
 bash build.sh extract      # Extract scripts from save (overwrites src/)
+bash build.sh clean        # Remove build artifacts
 ```
+
+## Editing workflow
+**Always edit files under `src/`, never edit `MTGDeluxe.json` directly.** The pipeline is:
+1. Edit `.lua`/`.xml` files in `src/`
+2. `bash build.sh ship` embeds them into `build/output.json` and deploys to TTS
+3. Reload the mod in TTS to test
+
+To go the other direction (pull changes from a TTS save back into `src/`):
+`bash build.sh extract` — this **overwrites** all files in `src/`, so commit first.
 
 ### Duplicate file groups
 These scripts are identical copies attached to different TTS objects (one per player color). When fixing a bug in one, **copy the fixed file to all others** in the group, then run `bash build.sh check-dupes` to verify consistency.
@@ -45,7 +54,7 @@ These scripts are identical copies attached to different TTS objects (one per pl
 | Turn | `Turn.13aa7f.lua` | `.94a28c`, `.a657a3`, `.cef7f1` |
 
 ### Linter setup
-The project uses [selene](https://github.com/Kampfkarren/selene) for static analysis. Download the binary to `tools/selene.exe` from GitHub releases. Config is in `selene.toml` with TTS API globals whitelisted in `tts.yml`.
+The project uses [selene](https://github.com/Kampfkarren/selene) for static analysis. Binary lives at `tools/selene.exe`. Config is in `selene.toml` with TTS API globals whitelisted in `tts.yml`. Hand_Cards_counter files are excluded from linting (they use MoonSharp's `||` lambda syntax that selene doesn't support).
 
 ## Git conventions
 - **Branches:** `fix/NNN-short-desc` for TRIAGE.md bug fixes, `infra/short-desc` for infrastructure, `feat/short-desc` for features
@@ -97,15 +106,19 @@ Global.-1.lua  ──→  Encoder (02e062)  ←── Card_Importer, Counter, Co
 | `APIobjGetMenuData` / `APIobjToggleMenu` | Menu data |
 | `APIremoveProperty` / `APIversionComp` / `APIpropertyExists` | Misc |
 
-## Known bugs to fix
-1. **Undo/Rewind state loss** — scripts use TTS object `value`/`value1` fields that don't persist through undo. Command Zone saves to `value1` but loads from `value` → displays nil.
-2. **10-second lag spikes** — a background polling script runs on a 10-second interval.
-3. **Deck import nil errors** — `nil` concatenation when importing certain decks.
-4. **Ghost cache conflicts** — TTS loads stale cached scripts breaking labels/buttons.
+## Bug tracking
+See `TRIAGE.md` for the full verified bug list (27 bugs, prioritized into Phases A–D) with line numbers and fix instructions. See `tests/manual-test-protocol.md` for the TTS test checklist — run the smoke test (undo life counter) before every release.
 
 ## TTS Lua specifics
 - Global script has access to all objects; object scripts use `self` to reference their attached object.
 - `onLoad(save_state)` is the entry point — `save_state` is a string (often JSON) preserved across saves.
-- `script_state` (the `LuaScriptState` JSON field) persists between saves — use this for durable state.
 - `Wait.time(func, seconds)` creates delayed/repeating callbacks.
 - GUIDs are 6-char hex strings identifying objects. They can change if objects are copy-pasted.
+- `onload` (lowercase) is a deprecated but **functional** TTS alias — 44 scripts in this mod use it. Don't "fix" it to `onLoad` unless changing behavior.
+
+### State persistence (critical)
+TTS has two storage mechanisms with different undo behavior:
+- **`script_state` / `LuaScriptState`** — persists across saves AND survives undo. Use `onSave()` to return a JSON string, receive it back in `onLoad(save_state)`. This is the correct place for durable state.
+- **Object fields (`value`, `value1`, `memo`, `GMNotes`)** — persist across saves but **revert on undo**. The root cause of the undo bug is scripts storing state in these fields instead of `script_state`.
+
+The `.state.txt` files in `src/objects/` contain the `LuaScriptState` data for each object. The embed script writes these back into the JSON save's `LuaScriptState` fields.

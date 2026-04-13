@@ -7,17 +7,17 @@ Desktop.ini
 .vscode/settings.json
 .idea/
 
+# Claude Code local files
+.claude/
+
 # Python
 __pycache__/
 *.pyc
 *.pyo
 
-# Build artifacts
-build/
-dist/
-
 # Build output
 build/
+dist/
 
 # TTS cache
 *.bak
