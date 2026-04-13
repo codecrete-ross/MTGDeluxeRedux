@@ -1,3 +1,22 @@
+-- Structured logging (set LOG_LEVEL to control verbosity)
+-- 0=off, 1=error, 2=warn, 3=info, 4=debug
+LOG_LEVEL = 1
+
+function log_msg(level, tag, msg)
+  if level <= LOG_LEVEL then
+    local prefix = ({"[ERROR]","[WARN]","[INFO]","[DEBUG]"})[level]
+    printToAll(prefix .. " [" .. tag .. "] " .. tostring(msg))
+  end
+end
+
+function safeGetGUID(guid, label)
+  local obj = getObjectFromGUID(guid)
+  if obj == nil then
+    log_msg(1, "INIT", "Missing object: " .. label .. " (GUID " .. guid .. ")")
+  end
+  return obj
+end
+
 -- Main functionality
 function onload()
   buildDataStructure()
@@ -53,50 +72,50 @@ end
 
 -- Get pointers to in-game objects so we can script them
 function registerObjectGUIDs()
-  data["White"]["libraryZone"]    = getObjectFromGUID("166036")
-  data["Red"]["libraryZone"]      = getObjectFromGUID("2365d0")
-  data["Green"]["libraryZone"]   = getObjectFromGUID("033b34")
-  data["Blue"]["libraryZone"]     = getObjectFromGUID("c04462")
+  data["White"]["libraryZone"]    = safeGetGUID("166036", "White libraryZone")
+  data["Red"]["libraryZone"]      = safeGetGUID("2365d0", "Red libraryZone")
+  data["Green"]["libraryZone"]   = safeGetGUID("033b34", "Green libraryZone")
+  data["Blue"]["libraryZone"]     = safeGetGUID("c04462", "Blue libraryZone")
 
-  data["White"]["graveyard"]      = getObjectFromGUID("68549d")
-  data["Red"]["graveyard"]        = getObjectFromGUID("07dd80")
-  data["Green"]["graveyard"]      = getObjectFromGUID("8b439a")
-  data["Blue"]["graveyard"]       = getObjectFromGUID("debc40")
+  data["White"]["graveyard"]      = safeGetGUID("68549d", "White graveyard")
+  data["Red"]["graveyard"]        = safeGetGUID("07dd80", "Red graveyard")
+  data["Green"]["graveyard"]      = safeGetGUID("8b439a", "Green graveyard")
+  data["Blue"]["graveyard"]       = safeGetGUID("debc40", "Blue graveyard")
 
-  data["White"]["playmat"]        = getObjectFromGUID("8b3401")
-  data["Red"]["playmat"]          = getObjectFromGUID("c20e3f")
-  data["Green"]["playmat"]       = getObjectFromGUID("129eaa")
-  data["Blue"]["playmat"]         = getObjectFromGUID("56cd9d")
+  data["White"]["playmat"]        = safeGetGUID("8b3401", "White playmat")
+  data["Red"]["playmat"]          = safeGetGUID("c20e3f", "Red playmat")
+  data["Green"]["playmat"]       = safeGetGUID("129eaa", "Green playmat")
+  data["Blue"]["playmat"]         = safeGetGUID("56cd9d", "Blue playmat")
 
-  data["White"]["mulliganButton"] = getObjectFromGUID("3b07ae")
-  data["Red"]["mulliganButton"]   = getObjectFromGUID("c53ac6")
-  data["Green"]["mulliganButton"]= getObjectFromGUID("47645d")
-  data["Blue"]["mulliganButton"]  = getObjectFromGUID("e0a3bc")
+  data["White"]["mulliganButton"] = safeGetGUID("3b07ae", "White mulliganButton")
+  data["Red"]["mulliganButton"]   = safeGetGUID("c53ac6", "Red mulliganButton")
+  data["Green"]["mulliganButton"]= safeGetGUID("47645d", "Green mulliganButton")
+  data["Blue"]["mulliganButton"]  = safeGetGUID("e0a3bc", "Blue mulliganButton")
 
-  data["White"]["untapButton"]    = getObjectFromGUID("18fb5d")
-  data["Red"]["untapButton"]      = getObjectFromGUID("86e447")
-  data["Green"]["untapButton"]   = getObjectFromGUID("1f3e4a")
-  data["Blue"]["untapButton"]     = getObjectFromGUID("e2f7ae")
+  data["White"]["untapButton"]    = safeGetGUID("18fb5d", "White untapButton")
+  data["Red"]["untapButton"]      = safeGetGUID("86e447", "Red untapButton")
+  data["Green"]["untapButton"]   = safeGetGUID("1f3e4a", "Green untapButton")
+  data["Blue"]["untapButton"]     = safeGetGUID("e2f7ae", "Blue untapButton")
 
-  data["White"]["drawButton"]     = getObjectFromGUID("26775a")
-  data["Red"]["drawButton"]       = getObjectFromGUID("885f49")
-  data["Green"]["drawButton"]    = getObjectFromGUID("305c12")
-  data["Blue"]["drawButton"]      = getObjectFromGUID("b49d50")
+  data["White"]["drawButton"]     = safeGetGUID("26775a", "White drawButton")
+  data["Red"]["drawButton"]       = safeGetGUID("885f49", "Red drawButton")
+  data["Green"]["drawButton"]    = safeGetGUID("305c12", "Green drawButton")
+  data["Blue"]["drawButton"]      = safeGetGUID("b49d50", "Blue drawButton")
 
-  data["White"]["scryButton"]     = getObjectFromGUID("614515")
-  data["Red"]["scryButton"]       = getObjectFromGUID("ffa67c")
-  data["Green"]["scryButton"]    = getObjectFromGUID("8a4c8b")
-  data["Blue"]["scryButton"]      = getObjectFromGUID("4e19c8")
+  data["White"]["scryButton"]     = safeGetGUID("614515", "White scryButton")
+  data["Red"]["scryButton"]       = safeGetGUID("ffa67c", "Red scryButton")
+  data["Green"]["scryButton"]    = safeGetGUID("8a4c8b", "Green scryButton")
+  data["Blue"]["scryButton"]      = safeGetGUID("4e19c8", "Blue scryButton")
 
-  data["White"]["millButton"]     = getObjectFromGUID("57914a")
-  data["Red"]["millButton"]       = getObjectFromGUID("da5d0d")
-  data["Green"]["millButton"]    = getObjectFromGUID("67b4a5")
-  data["Blue"]["millButton"]      = getObjectFromGUID("d06889")
+  data["White"]["millButton"]     = safeGetGUID("57914a", "White millButton")
+  data["Red"]["millButton"]       = safeGetGUID("da5d0d", "Red millButton")
+  data["Green"]["millButton"]    = safeGetGUID("67b4a5", "Green millButton")
+  data["Blue"]["millButton"]      = safeGetGUID("d06889", "Blue millButton")
 
-  data["White"]["revealButton"]   = getObjectFromGUID("d67eb4")
-  data["Red"]["revealButton"]     = getObjectFromGUID("0ad181")
-  data["Green"]["revealButton"]  = getObjectFromGUID("59ab68")
-  data["Blue"]["revealButton"]    = getObjectFromGUID("c489e1")
+  data["White"]["revealButton"]   = safeGetGUID("d67eb4", "White revealButton")
+  data["Red"]["revealButton"]     = safeGetGUID("0ad181", "Red revealButton")
+  data["Green"]["revealButton"]  = safeGetGUID("59ab68", "Green revealButton")
+  data["Blue"]["revealButton"]    = safeGetGUID("c489e1", "Blue revealButton")
 end
 
 props = {

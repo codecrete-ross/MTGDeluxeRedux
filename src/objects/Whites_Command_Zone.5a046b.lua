@@ -12,7 +12,7 @@ function onLoad(saved_data)
     if saved_data ~= "" then
         local loaded_data = JSON.decode(saved_data)
         --Set up information off of loaded_data
-        value = loaded_data[1]
+        value1 = loaded_data[1]
         value2 = loaded_data[2]
         value3 = loaded_data[3]
         value4 = loaded_data[4]

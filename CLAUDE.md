@@ -23,17 +23,34 @@ The mod has systemic bugs, primarily around **Undo/Rewind breaking game state** 
 
 ## Workflow
 ```bash
-# Extract scripts from save (overwrites src/)
-python tools/extract_scripts.py
+# Full pipeline: lint + check duplicates + build + deploy to TTS
+bash build.sh ship
 
-# Edit scripts in src/ ...
-
-# Re-embed scripts into a new save file
-python tools/embed_scripts.py MTGDeluxe.json build/output.json
-
-# Copy output to TTS Mods folder to test
-cp build/output.json "$USERPROFILE/Documents/My Games/Tabletop Simulator/Mods/Workshop/2688047075.json"
+# Or run individual steps:
+bash build.sh lint         # Static analysis (selene)
+bash build.sh check-dupes  # Verify duplicate files are consistent
+bash build.sh build        # Embed scripts into build/output.json
+bash build.sh deploy       # Copy to TTS Mods folder
+bash build.sh extract      # Extract scripts from save (overwrites src/)
 ```
+
+### Duplicate file groups
+These scripts are identical copies attached to different TTS objects (one per player color). When fixing a bug in one, **copy the fixed file to all others** in the group, then run `bash build.sh check-dupes` to verify consistency.
+
+| Group | Canonical file | Copies |
+|-------|---------------|--------|
+| Standard Command Zone | `Blues_Command_Zone.8a7324.lua` | Greens `.5667d8`, Reds `.d3458b`, Whites `.5a046b` |
+| Partner Command Zone | `Blues_Command_Zone_Partner.33a8d8.lua` | Greens `.26f103`, Reds `.63026f`, Whites `.187eab` |
+| Hand Cards Counter | `Blues_Hand_Cards_counter.6d88d4.lua` | Greens `.c87c8f`, Reds `.cbd824`, Whites `.ed7f56` |
+| Turn | `Turn.13aa7f.lua` | `.94a28c`, `.a657a3`, `.cef7f1` |
+
+### Linter setup
+The project uses [selene](https://github.com/Kampfkarren/selene) for static analysis. Download the binary to `tools/selene.exe` from GitHub releases. Config is in `selene.toml` with TTS API globals whitelisted in `tts.yml`.
+
+## Git conventions
+- **Branches:** `fix/NNN-short-desc` for TRIAGE.md bug fixes, `infra/short-desc` for infrastructure, `feat/short-desc` for features
+- **Tags:** `v0.MAJOR.MINOR` — MAJOR for breaking changes, MINOR for fixes
+- `main`/`master` stays deployable
 
 ## Key scripts
 | GUID | File | What it does |
@@ -47,6 +64,38 @@ cp build/output.json "$USERPROFILE/Documents/My Games/Tabletop Simulator/Mods/Wo
 | 26f103, 33a8d8, 63026f, 187eab | `*_Command_Zone_Partner` | Command zones (Partner variant, ~11k each) |
 | 5667d8, 8a7324, d3458b, 5a046b | `*_Command_Zone` | Command zones (standard, ~7k each) |
 | cbd824, ed7f56, c87c8f, 6d88d4 | `*_Hand_Cards_counter` | Hand card counters (~10k each) |
+
+## Script dependencies
+
+```
+Global.-1.lua  ──→  Encoder (02e062)  ←── Card_Importer, Counter, Color_Module,
+       │                 ↑                  Keywords, Menu, Manifest, Morph,
+       │                 │                  Notepad, Phasing, Is_it_a_token,
+       │                 │                  TyrantNomads, Scry, smart_mulligan
+       │                 │
+       └──→  data[] ──→  per-player GUIDs (36 hardcoded lookups)
+```
+
+- **Global.lua** is the hub: 19 object scripts call `Global.call()` or `Global.getVar()`
+- **Encoder (`02e062`)** is the second hub: accessed via `Global.getVar('Encoder')`, exposes 34 `API*` functions
+- **Standalone scripts** (no cross-object calls): Command Zones, Hand Cards counters, Turn, Avatars
+- **Importers** call Encoder API + make `WebRequest` calls to external services
+
+### Encoder API surface (called via `enc.call("API...", {})`)
+| Function | Purpose |
+|----------|---------|
+| `APIregisterProperty` / `APIregisterValue` / `APIregisterMenu` | Register new properties/values/menus |
+| `APIobjGetProps` / `APIobjGetPropData` / `APIobjGetAllData` | Read object property state |
+| `APIobjSetProps` / `APIobjSetPropData` / `APIobjSetAllData` / `APIobjSetValueData` | Write object property state |
+| `APIobjIsPropEnabled` / `APItoggleProperty` / `APIobjEnableProp` / `APIobjDisableProp` | Toggle properties |
+| `APIrebuildButtons` / `APIobjUpdateThis` | Refresh UI after state changes |
+| `APIencodeObject` / `APIobjectExists` / `APIobjExists` | Object encoding/existence checks |
+| `APIgetFlip` / `APIFlip` | Card flip state |
+| `APIlistZones` | List scripting zones |
+| `APIgetStyleTable` / `APIgetProp` / `APIgetPropsList` | Style/property metadata |
+| `APIsetEditing` / `APIgetEditing` / `APIclearEditing` / `APIobjResetProp` | Edit mode |
+| `APIobjGetMenuData` / `APIobjToggleMenu` | Menu data |
+| `APIremoveProperty` / `APIversionComp` / `APIpropertyExists` | Misc |
 
 ## Known bugs to fix
 1. **Undo/Rewind state loss** — scripts use TTS object `value`/`value1` fields that don't persist through undo. Command Zone saves to `value1` but loads from `value` → displays nil.
