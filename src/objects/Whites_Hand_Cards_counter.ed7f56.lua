@@ -21,8 +21,12 @@ function onSave()
 end
 function onLoad(save_state)
     --vvv reload the color of the player to count the cards of. vvv
-    local saved_data = JSON.decode(save_state)
-    watchedColor = saved_data.color
+    if save_state ~= nil and save_state ~= "" then
+        local saved_data = JSON.decode(save_state)
+        if saved_data ~= nil and saved_data.color ~= nil then
+            watchedColor = saved_data.color
+        end
+    end
 
     --vvv error check. If matching hand zone doesn't exist, print that error message with fix in chat
     if Player[watchedColor].getHandTransform(1) == nil then
@@ -92,23 +96,28 @@ function destroyPreviousScriptingZonesOnHands(handTransform)
     end
 
 
-    local allObjects = getAllObjects() --every object/zones BEFORE the card counter creates their scripting zones
+    local oldZoneGUIDs = {}
+    for i, obj in ipairs(getAllObjects()) do
+        if obj.tag == "Scripting" then
+            table.insert(oldZoneGUIDs, obj.getGUID())
+        end
+    end
+
     local timerrID = ""
     if Global.getVar("timerrID") == nil then --this check is to make sure that another card counter tool isn't also trying to destroy previously-existing zones
         timerrID = Wait.time(function() --Waiting before checking in order to give time for someone to delete the tool, in case it erroneously destroys useful scripting zones
-            for i, obj in ipairs(allObjects) do --check every object
-                if obj.tag == "Scripting" then --if it's a scripting zone...
+            for i, guid in ipairs(oldZoneGUIDs) do
+                local obj = getObjectFromGUID(guid)
+                if obj ~= nil then
                     --vvv compare the zone's XY position to every hand zones'
-                    local markedForDeletion = false --if true, that zone will be deleted
-                    local scriptingPosX = obj.getPosition().x
-                    local scriptingPosZ = obj.getPosition().z
-
-                    for i, handPos in ipairs(allHandPos) do
-                        if  scriptingPosX < handPos.x +1 and --scripting zone is too far right
-                            scriptingPosX > handPos.x -1 and --scripting zone is too far left
-                            scriptingPosZ < handPos.z +1 and --scripting zone is too far forward
-                            scriptingPosZ > handPos.z -1 then --scripting zone is too far back
+                    local pos = obj.getPosition()
+                    for j, handPos in ipairs(allHandPos) do
+                        if  pos.x < handPos.x +1 and --scripting zone is too far right
+                            pos.x > handPos.x -1 and --scripting zone is too far left
+                            pos.z < handPos.z +1 and --scripting zone is too far forward
+                            pos.z > handPos.z -1 then --scripting zone is too far back
                                 obj.destruct()
+                                break
                         end
                     end
                 end
