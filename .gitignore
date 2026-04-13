@@ -21,3 +21,7 @@ build/
 
 # TTS cache
 *.bak
+
+# Linter binary (downloaded per-machine)
+tools/selene.exe
+tools/selene

@@ -1,0 +1,30 @@
+# Selene configuration for MTG Deluxe TTS mod
+# Lua 5.1 base (MoonSharp runtime) + TTS API globals
+
+std = "lua51+tts"
+
+[lints]
+# -- Bug-catching rules (KEEP) --
+undefined_variable = "warn"
+shadowing = "warn"
+empty_if = "warn"
+duplicate_keys = "deny"
+if_same_then_else = "warn"
+bad_string_escape = "warn"
+mismatched_arg_count = "warn"
+incorrect_standard_library_use = "warn"
+
+# -- Suppressed rules (too noisy for TTS mod code) --
+# TTS requires top-level globals for function dispatch
+unscoped_variables = "allow"
+# Module-level globals used across function boundaries look "unused" per-function
+unused_variable = "allow"
+# Cosmetic — no code style discipline in this codebase
+multiple_statements = "allow"
+line_length = "allow"
+parenthese_conditions = "allow"
+# onload (lowercase) is a deprecated but functional TTS alias
+deprecated = "allow"
+# Not useful for finding bugs in existing code
+global_usage = "allow"
+mixed_table = "allow"

@@ -1,0 +1,397 @@
+# Tabletop Simulator API globals for selene
+# Reference: https://api.tabletopsimulator.com/
+---
+globals:
+  # -- Object reference (available in object scripts) --
+  self:
+    any: true
+
+  # -- Global access (available in all scripts) --
+  Global:
+    any: true
+
+  # -- TTS Global Functions --
+  getObjectFromGUID:
+    args:
+      - type: string
+    any: true
+  getAllObjects:
+    args: []
+    any: true
+  getSeatedPlayers:
+    args: []
+    any: true
+  spawnObject:
+    args:
+      - type: table
+    any: true
+  spawnObjectJSON:
+    args:
+      - type: table
+    any: true
+  spawnObjectData:
+    args:
+      - type: table
+    any: true
+  destroyObject:
+    args:
+      - type: any
+    any: true
+  broadcastToAll:
+    args:
+      - type: string
+    any: true
+  broadcastToColor:
+    args:
+      - type: string
+      - type: string
+    any: true
+  printToAll:
+    args:
+      - type: string
+    any: true
+  printToColor:
+    args:
+      - type: string
+      - type: string
+    any: true
+  startLuaCoroutine:
+    args:
+      - type: any
+      - type: string
+    any: true
+  stringColorToRGB:
+    args:
+      - type: string
+    any: true
+  colorToHex:
+    args:
+      - type: table
+    any: true
+  group:
+    args:
+      - type: table
+    any: true
+  ungroup:
+    args:
+      - type: any
+    any: true
+  paste:
+    args:
+      - type: table
+    any: true
+  copy:
+    args:
+      - type: table
+    any: true
+  flipTable:
+    args: []
+    any: true
+  log:
+    args:
+      - type: any
+    any: true
+  logStyle:
+    args:
+      - type: string
+    any: true
+
+  # -- TTS Namespaces / Tables --
+  JSON:
+    any: true
+  Wait:
+    any: true
+  WebRequest:
+    any: true
+  Hands:
+    any: true
+  Player:
+    any: true
+  Timer:
+    any: true
+  Vector:
+    args:
+      - type: number
+        required: false
+      - type: number
+        required: false
+      - type: number
+        required: false
+    any: true
+  vector:
+    args:
+      - type: number
+        required: false
+      - type: number
+        required: false
+      - type: number
+        required: false
+    any: true
+  Notes:
+    any: true
+  Turns:
+    any: true
+  Color:
+    any: true
+  Physics:
+    any: true
+  Lighting:
+    any: true
+  UI:
+    any: true
+  MusicPlayer:
+    any: true
+  Clock:
+    any: true
+  Counter:
+    any: true
+  TextTool:
+    any: true
+
+  # -- TTS Event Hooks (defined as globals by scripts, called by TTS) --
+  onLoad:
+    args:
+      - type: string
+        required: false
+    any: true
+  onload:
+    args:
+      - type: string
+        required: false
+    any: true
+  onSave:
+    args: []
+    any: true
+  onsave:
+    args: []
+    any: true
+  onUpdate:
+    args: []
+    any: true
+  onFixedUpdate:
+    args: []
+    any: true
+  onObjectEnterZone:
+    args:
+      - type: any
+      - type: any
+    any: true
+  onObjectLeaveZone:
+    args:
+      - type: any
+      - type: any
+    any: true
+  onObjectEnterScriptingZone:
+    args:
+      - type: any
+      - type: any
+    any: true
+  onObjectLeaveScriptingZone:
+    args:
+      - type: any
+      - type: any
+    any: true
+  onObjectEnterContainer:
+    args:
+      - type: any
+      - type: any
+    any: true
+  onObjectLeaveContainer:
+    args:
+      - type: any
+      - type: any
+    any: true
+  onPlayerConnect:
+    args:
+      - type: any
+    any: true
+  onPlayerDisconnect:
+    args:
+      - type: any
+    any: true
+  onPlayerTurn:
+    args:
+      - type: any
+    any: true
+  onPlayerAction:
+    args:
+      - type: any
+      - type: any
+    any: true
+  onObjectHover:
+    args:
+      - type: string
+      - type: any
+    any: true
+  onObjectNumberTyped:
+    args:
+      - type: any
+      - type: string
+      - type: number
+    any: true
+  onNumberTyped:
+    args:
+      - type: any
+      - type: number
+    any: true
+  onScriptingButtonDown:
+    args:
+      - type: number
+      - type: string
+    any: true
+  onScriptingButtonUp:
+    args:
+      - type: number
+      - type: string
+    any: true
+  onChat:
+    args:
+      - type: string
+      - type: any
+    any: true
+  onObjectDrop:
+    args:
+      - type: string
+      - type: any
+    any: true
+  onObjectDropped:
+    args:
+      - type: string
+      - type: any
+    any: true
+  onObjectPickUp:
+    args:
+      - type: string
+      - type: any
+    any: true
+  onObjectDestroy:
+    args:
+      - type: any
+    any: true
+  onObjectSpawn:
+    args:
+      - type: any
+    any: true
+  onObjectPageChange:
+    args:
+      - type: any
+    any: true
+  tryObjectEnterContainer:
+    args:
+      - type: any
+      - type: any
+    any: true
+  filterObjectEnterContainer:
+    args:
+      - type: any
+      - type: any
+    any: true
+  onObjectRandomize:
+    args:
+      - type: any
+      - type: string
+    any: true
+  onObjectSearchStart:
+    args:
+      - type: any
+      - type: string
+    any: true
+  onObjectSearchEnd:
+    args:
+      - type: any
+      - type: string
+    any: true
+  onObjectPeek:
+    args:
+      - type: any
+      - type: string
+    any: true
+  onObjectCollisionEnter:
+    args:
+      - type: any
+      - type: table
+    any: true
+  onObjectCollisionStay:
+    args:
+      - type: any
+      - type: table
+    any: true
+  onObjectCollisionExit:
+    args:
+      - type: any
+      - type: table
+    any: true
+  onObjectTriggerEnter:
+    args:
+      - type: any
+      - type: table
+    any: true
+  onObjectTriggerStay:
+    args:
+      - type: any
+      - type: table
+    any: true
+  onObjectTriggerExit:
+    args:
+      - type: any
+      - type: table
+    any: true
+
+  # -- TTS API functions (missed in initial pass) --
+  addContextMenuItem:
+    any: true
+  addNotebookTab:
+    any: true
+  editNotebookTab:
+    any: true
+  getNotebookTabs:
+    any: true
+  updateXML:
+    any: true
+  BroadcastToAll:
+    any: true
+
+  # -- Project-specific globals --
+  # Global.-1.lua defines these at module level; used across functions
+  LOG_LEVEL:
+    any: true
+  log_msg:
+    any: true
+  safeGetGUID:
+    any: true
+  JSONdecode:
+    args:
+      - type: string
+    any: true
+  data:
+    any: true
+  Encoder:
+    any: true
+  enc:
+    any: true
+  drawDelay:
+    any: true
+  nAlt:
+    any: true
+  smartMulligan:
+    any: true
+  nMullclick:
+    any: true
+  revealNrow:
+    any: true
+  revealUp:
+    any: true
+  revealRi:
+    any: true
+  revealUpS:
+    any: true
+  exileRot:
+    any: true
+  exileFor:
+    any: true
+  exileRig:
+    any: true
+  gravRig:
+    any: true
+  tableGUIDs:
+    any: true
