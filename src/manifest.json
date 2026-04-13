@@ -1,0 +1,996 @@
+[
+  {
+    "file": "global/Global.-1.lua",
+    "json_path": "",
+    "guid": "-1",
+    "name": "Global",
+    "type": "LuaScript"
+  },
+  {
+    "file": "global/Global.-1.xml",
+    "json_path": "",
+    "guid": "-1",
+    "name": "Global",
+    "type": "XmlUI"
+  },
+  {
+    "file": "objects/11.7c9dfd.lua",
+    "json_path": "ObjectStates/40/ContainedObjects/0",
+    "guid": "7c9dfd",
+    "name": "+1/+1",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/11.7c9dfd.state.txt",
+    "json_path": "ObjectStates/40/ContainedObjects/0",
+    "guid": "7c9dfd",
+    "name": "+1/+1",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/Morph.25f968.lua",
+    "json_path": "ObjectStates/41",
+    "guid": "25f968",
+    "name": "Morph",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Manifest.255a99.lua",
+    "json_path": "ObjectStates/42",
+    "guid": "255a99",
+    "name": "Manifest",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Menu.c369d7.lua",
+    "json_path": "ObjectStates/43",
+    "guid": "c369d7",
+    "name": "πMenu",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Notepad.7a0067.lua",
+    "json_path": "ObjectStates/44",
+    "guid": "7a0067",
+    "name": "πNotepad",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Keywords.ae12d3.lua",
+    "json_path": "ObjectStates/45",
+    "guid": "ae12d3",
+    "name": "πKeywords",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Scry.de4346.lua",
+    "json_path": "ObjectStates/46",
+    "guid": "de4346",
+    "name": "πScry",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Is_it_a_token.716ee6.lua",
+    "json_path": "ObjectStates/47",
+    "guid": "716ee6",
+    "name": "Is it a token?",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Counter.def0af.lua",
+    "json_path": "ObjectStates/48",
+    "guid": "def0af",
+    "name": "πCounter",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Auto_Player_Promoter.cd83de.lua",
+    "json_path": "ObjectStates/49",
+    "guid": "cd83de",
+    "name": "Auto Player Promoter",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Auto_Player_Promoter.cd83de.state.txt",
+    "json_path": "ObjectStates/49",
+    "guid": "cd83de",
+    "name": "Auto Player Promoter",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/TyrantNomads_Easy_Modules_Unified.b93b40.lua",
+    "json_path": "ObjectStates/50",
+    "guid": "b93b40",
+    "name": "[FFCC00]TyrantNomad's[-]\r\nEasy Modules Unified",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/TyrantNomads_Easy_Modules_Unified.b93b40.state.txt",
+    "json_path": "ObjectStates/50",
+    "guid": "b93b40",
+    "name": "[FFCC00]TyrantNomad's[-]\r\nEasy Modules Unified",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/Timer.809133.lua",
+    "json_path": "ObjectStates/51",
+    "guid": "809133",
+    "name": "Timer",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Timer.809133.state.txt",
+    "json_path": "ObjectStates/51",
+    "guid": "809133",
+    "name": "Timer",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/Timer.29f427.lua",
+    "json_path": "ObjectStates/52",
+    "guid": "29f427",
+    "name": "Timer",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Timer.29f427.state.txt",
+    "json_path": "ObjectStates/52",
+    "guid": "29f427",
+    "name": "Timer",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/Timer.57b8f3.lua",
+    "json_path": "ObjectStates/53",
+    "guid": "57b8f3",
+    "name": "Timer",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Timer.57b8f3.state.txt",
+    "json_path": "ObjectStates/53",
+    "guid": "57b8f3",
+    "name": "Timer",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/Timer.9df6a3.lua",
+    "json_path": "ObjectStates/54",
+    "guid": "9df6a3",
+    "name": "Timer",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Timer.9df6a3.state.txt",
+    "json_path": "ObjectStates/54",
+    "guid": "9df6a3",
+    "name": "Timer",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/Card_Importer_314159265358.d936a8.lua",
+    "json_path": "ObjectStates/59",
+    "guid": "d936a8",
+    "name": "[854FD9]Card Importer [49D54F]3.14159265358",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Card_Importer_314159265358.d936a8.state.txt",
+    "json_path": "ObjectStates/59",
+    "guid": "d936a8",
+    "name": "[854FD9]Card Importer [49D54F]3.14159265358",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/smart_mulligan.dc2d88.lua",
+    "json_path": "ObjectStates/60",
+    "guid": "dc2d88",
+    "name": "smart mulligan",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Encoder.02e062.lua",
+    "json_path": "ObjectStates/61",
+    "guid": "02e062",
+    "name": "Encoder",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Encoder.02e062.state.txt",
+    "json_path": "ObjectStates/61",
+    "guid": "02e062",
+    "name": "Encoder",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/Color_Module.b8b8df.lua",
+    "json_path": "ObjectStates/62",
+    "guid": "b8b8df",
+    "name": "Color Module",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Phasing.c2df33.lua",
+    "json_path": "ObjectStates/63",
+    "guid": "c2df33",
+    "name": "Phasing",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Greens_Command_Zone_Partner.26f103.lua",
+    "json_path": "ObjectStates/64/ContainedObjects/0",
+    "guid": "26f103",
+    "name": "Green's Command Zone (Partner)",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Greens_Command_Zone.5667d8.lua",
+    "json_path": "ObjectStates/64/ContainedObjects/1",
+    "guid": "5667d8",
+    "name": "Green's Command Zone",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Blues_Command_Zone_Partner.33a8d8.lua",
+    "json_path": "ObjectStates/65/ContainedObjects/0",
+    "guid": "33a8d8",
+    "name": "Blue's Command Zone (Partner)",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Blues_Command_Zone.8a7324.lua",
+    "json_path": "ObjectStates/65/ContainedObjects/1",
+    "guid": "8a7324",
+    "name": "Blue's Command Zone",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Reds_Command_Zone_Partner.63026f.lua",
+    "json_path": "ObjectStates/66/ContainedObjects/0",
+    "guid": "63026f",
+    "name": "Red's Command Zone (Partner)",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Reds_Command_Zone.d3458b.lua",
+    "json_path": "ObjectStates/66/ContainedObjects/1",
+    "guid": "d3458b",
+    "name": "Red's Command Zone",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Whites_Command_Zone_Partner.187eab.lua",
+    "json_path": "ObjectStates/67/ContainedObjects/0",
+    "guid": "187eab",
+    "name": "White's Command Zone (Partner)",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Whites_Command_Zone.5a046b.lua",
+    "json_path": "ObjectStates/67/ContainedObjects/1",
+    "guid": "5a046b",
+    "name": "White's Command Zone",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Turn.13aa7f.lua",
+    "json_path": "ObjectStates/68",
+    "guid": "13aa7f",
+    "name": "Turn",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Turn.13aa7f.state.txt",
+    "json_path": "ObjectStates/68",
+    "guid": "13aa7f",
+    "name": "Turn",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/Jace_Beleren.aa5a55.lua",
+    "json_path": "ObjectStates/69",
+    "guid": "aa5a55",
+    "name": "Jace Beleren",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Jace_Beleren.aa5a55.state.txt",
+    "json_path": "ObjectStates/69",
+    "guid": "aa5a55",
+    "name": "Jace Beleren",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/Chandra_Nalaar.b99233.lua",
+    "json_path": "ObjectStates/70",
+    "guid": "b99233",
+    "name": "Chandra Nalaar",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Chandra_Nalaar.b99233.state.txt",
+    "json_path": "ObjectStates/70",
+    "guid": "b99233",
+    "name": "Chandra Nalaar",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/Hand_Counter.02b95a.lua",
+    "json_path": "ObjectStates/71",
+    "guid": "02b95a",
+    "name": "Hand Counter",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/MTGA_Avatars_Life_Counters.aa0cd5.lua",
+    "json_path": "ObjectStates/75",
+    "guid": "aa0cd5",
+    "name": "MTGA Avatars / Life Counters",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Vivien_Reid.457473.lua",
+    "json_path": "ObjectStates/75/ContainedObjects/0",
+    "guid": "457473",
+    "name": "Vivien Reid",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Vivien_Reid.457473.state.txt",
+    "json_path": "ObjectStates/75/ContainedObjects/0",
+    "guid": "457473",
+    "name": "Vivien Reid",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/Jaya_Ballard.dcba05.lua",
+    "json_path": "ObjectStates/75/ContainedObjects/1",
+    "guid": "dcba05",
+    "name": "Jaya Ballard",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Jaya_Ballard.dcba05.state.txt",
+    "json_path": "ObjectStates/75/ContainedObjects/1",
+    "guid": "dcba05",
+    "name": "Jaya Ballard",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/Tezzeret.46529b.lua",
+    "json_path": "ObjectStates/75/ContainedObjects/2",
+    "guid": "46529b",
+    "name": "Tezzeret",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Tezzeret.46529b.state.txt",
+    "json_path": "ObjectStates/75/ContainedObjects/2",
+    "guid": "46529b",
+    "name": "Tezzeret",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/Karn.145b9d.lua",
+    "json_path": "ObjectStates/75/ContainedObjects/3",
+    "guid": "145b9d",
+    "name": "Karn",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Karn.145b9d.state.txt",
+    "json_path": "ObjectStates/75/ContainedObjects/3",
+    "guid": "145b9d",
+    "name": "Karn",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/Teferi.a06a02.lua",
+    "json_path": "ObjectStates/75/ContainedObjects/4",
+    "guid": "a06a02",
+    "name": "Teferi",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Teferi.a06a02.state.txt",
+    "json_path": "ObjectStates/75/ContainedObjects/4",
+    "guid": "a06a02",
+    "name": "Teferi",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/Liliana_Vess.839a8c.lua",
+    "json_path": "ObjectStates/75/ContainedObjects/5",
+    "guid": "839a8c",
+    "name": "Liliana Vess",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Liliana_Vess.839a8c.state.txt",
+    "json_path": "ObjectStates/75/ContainedObjects/5",
+    "guid": "839a8c",
+    "name": "Liliana Vess",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/Sarkhan_Vol.35b0c3.lua",
+    "json_path": "ObjectStates/75/ContainedObjects/6",
+    "guid": "35b0c3",
+    "name": "Sarkhan Vol",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Sarkhan_Vol.35b0c3.state.txt",
+    "json_path": "ObjectStates/75/ContainedObjects/6",
+    "guid": "35b0c3",
+    "name": "Sarkhan Vol",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/Gideon_Jura.f2d023.lua",
+    "json_path": "ObjectStates/75/ContainedObjects/7",
+    "guid": "f2d023",
+    "name": "Gideon Jura",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Gideon_Jura.f2d023.state.txt",
+    "json_path": "ObjectStates/75/ContainedObjects/7",
+    "guid": "f2d023",
+    "name": "Gideon Jura",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/Custom_Model.277ad0.lua",
+    "json_path": "ObjectStates/78/ContainedObjects/0",
+    "guid": "277ad0",
+    "name": "Custom_Model",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Custom_Model.28d949.lua",
+    "json_path": "ObjectStates/79/ContainedObjects/0",
+    "guid": "28d949",
+    "name": "Custom_Model",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Nissa_Revane.5c6bc5.lua",
+    "json_path": "ObjectStates/81",
+    "guid": "5c6bc5",
+    "name": "Nissa Revane",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Nissa_Revane.5c6bc5.state.txt",
+    "json_path": "ObjectStates/81",
+    "guid": "5c6bc5",
+    "name": "Nissa Revane",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/Custom_Dice.29afe8.lua",
+    "json_path": "ObjectStates/82/ContainedObjects/0",
+    "guid": "29afe8",
+    "name": "Custom_Dice",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Custom_Dice.713fe5.lua",
+    "json_path": "ObjectStates/83/ContainedObjects/0",
+    "guid": "713fe5",
+    "name": "Custom_Dice",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Custom_Dice.0ebe49.lua",
+    "json_path": "ObjectStates/84/ContainedObjects/0",
+    "guid": "0ebe49",
+    "name": "Custom_Dice",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Custom_Model.802a0b.lua",
+    "json_path": "ObjectStates/85/ContainedObjects/0",
+    "guid": "802a0b",
+    "name": "Custom_Model",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Custom_Dice.27fb11.lua",
+    "json_path": "ObjectStates/86/ContainedObjects/0",
+    "guid": "27fb11",
+    "name": "Custom_Dice",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Custom_Dice.7fc114.lua",
+    "json_path": "ObjectStates/87/ContainedObjects/0",
+    "guid": "7fc114",
+    "name": "Custom_Dice",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Custom_Model.d40529.lua",
+    "json_path": "ObjectStates/88/ContainedObjects/0",
+    "guid": "d40529",
+    "name": "Custom_Model",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Custom_Dice.d2ea6c.lua",
+    "json_path": "ObjectStates/89/ContainedObjects/0",
+    "guid": "d2ea6c",
+    "name": "Custom_Dice",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Custom_Dice.fdecf2.lua",
+    "json_path": "ObjectStates/90/ContainedObjects/0",
+    "guid": "fdecf2",
+    "name": "Custom_Dice",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Custom_Model.6748d7.lua",
+    "json_path": "ObjectStates/91/ContainedObjects/0",
+    "guid": "6748d7",
+    "name": "Custom_Model",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Custom_Dice.595dbe.lua",
+    "json_path": "ObjectStates/92/ContainedObjects/0",
+    "guid": "595dbe",
+    "name": "Custom_Dice",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Custom_Dice.7218c3.lua",
+    "json_path": "ObjectStates/93/ContainedObjects/0",
+    "guid": "7218c3",
+    "name": "Custom_Dice",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Custom_Model.e10b39.lua",
+    "json_path": "ObjectStates/94/ContainedObjects/0",
+    "guid": "e10b39",
+    "name": "Custom_Model",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Custom_Dice.8b1390.lua",
+    "json_path": "ObjectStates/95/ContainedObjects/0",
+    "guid": "8b1390",
+    "name": "Custom_Dice",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Custom_Dice.c1309a.lua",
+    "json_path": "ObjectStates/96/ContainedObjects/0",
+    "guid": "c1309a",
+    "name": "Custom_Dice",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Custom_Model.56523c.lua",
+    "json_path": "ObjectStates/97/ContainedObjects/0",
+    "guid": "56523c",
+    "name": "Custom_Model",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Custom_Dice.46db17.lua",
+    "json_path": "ObjectStates/98/ContainedObjects/0",
+    "guid": "46db17",
+    "name": "Custom_Dice",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Custom_Dice.8ee524.lua",
+    "json_path": "ObjectStates/99/ContainedObjects/0",
+    "guid": "8ee524",
+    "name": "Custom_Dice",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Ajani_Goldmane.d2803f.lua",
+    "json_path": "ObjectStates/103",
+    "guid": "d2803f",
+    "name": "Ajani Goldmane",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Ajani_Goldmane.d2803f.state.txt",
+    "json_path": "ObjectStates/103",
+    "guid": "d2803f",
+    "name": "Ajani Goldmane",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/Loyalty.2e5be8.lua",
+    "json_path": "ObjectStates/125/ContainedObjects/0",
+    "guid": "2e5be8",
+    "name": "Loyalty",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/-X-X.c7a313.lua",
+    "json_path": "ObjectStates/127/ContainedObjects/0",
+    "guid": "c7a313",
+    "name": "-X/-X",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/-X-X.c7a313.state.txt",
+    "json_path": "ObjectStates/127/ContainedObjects/0",
+    "guid": "c7a313",
+    "name": "-X/-X",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/XX.115044.lua",
+    "json_path": "ObjectStates/128/ContainedObjects/0",
+    "guid": "115044",
+    "name": "+X/+X",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/XX.115044.state.txt",
+    "json_path": "ObjectStates/128/ContainedObjects/0",
+    "guid": "115044",
+    "name": "+X/+X",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/Loyalty.2e5be8.1.lua",
+    "json_path": "ObjectStates/141/ContainedObjects/0",
+    "guid": "2e5be8",
+    "name": "Loyalty",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/-X-X.c7a313.1.lua",
+    "json_path": "ObjectStates/143/ContainedObjects/0",
+    "guid": "c7a313",
+    "name": "-X/-X",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/-X-X.c7a313.1.state.txt",
+    "json_path": "ObjectStates/143/ContainedObjects/0",
+    "guid": "c7a313",
+    "name": "-X/-X",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/XX.115044.1.lua",
+    "json_path": "ObjectStates/144/ContainedObjects/0",
+    "guid": "115044",
+    "name": "+X/+X",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/XX.115044.1.state.txt",
+    "json_path": "ObjectStates/144/ContainedObjects/0",
+    "guid": "115044",
+    "name": "+X/+X",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/-X-X.c7a313.2.lua",
+    "json_path": "ObjectStates/145/ContainedObjects/0",
+    "guid": "c7a313",
+    "name": "-X/-X",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/-X-X.c7a313.2.state.txt",
+    "json_path": "ObjectStates/145/ContainedObjects/0",
+    "guid": "c7a313",
+    "name": "-X/-X",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/Loyalty.2e5be8.2.lua",
+    "json_path": "ObjectStates/158/ContainedObjects/0",
+    "guid": "2e5be8",
+    "name": "Loyalty",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/XX.115044.2.lua",
+    "json_path": "ObjectStates/160/ContainedObjects/0",
+    "guid": "115044",
+    "name": "+X/+X",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/XX.115044.2.state.txt",
+    "json_path": "ObjectStates/160/ContainedObjects/0",
+    "guid": "115044",
+    "name": "+X/+X",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/Turn.a657a3.lua",
+    "json_path": "ObjectStates/161",
+    "guid": "a657a3",
+    "name": "Turn",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Turn.a657a3.state.txt",
+    "json_path": "ObjectStates/161",
+    "guid": "a657a3",
+    "name": "Turn",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/Turn.94a28c.lua",
+    "json_path": "ObjectStates/162",
+    "guid": "94a28c",
+    "name": "Turn",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Turn.94a28c.state.txt",
+    "json_path": "ObjectStates/162",
+    "guid": "94a28c",
+    "name": "Turn",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/Turn.cef7f1.lua",
+    "json_path": "ObjectStates/163",
+    "guid": "cef7f1",
+    "name": "Turn",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Turn.cef7f1.state.txt",
+    "json_path": "ObjectStates/163",
+    "guid": "cef7f1",
+    "name": "Turn",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/Loyalty.2e5be8.3.lua",
+    "json_path": "ObjectStates/176/ContainedObjects/0",
+    "guid": "2e5be8",
+    "name": "Loyalty",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/-X-X.c7a313.3.lua",
+    "json_path": "ObjectStates/178/ContainedObjects/0",
+    "guid": "c7a313",
+    "name": "-X/-X",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/-X-X.c7a313.3.state.txt",
+    "json_path": "ObjectStates/178/ContainedObjects/0",
+    "guid": "c7a313",
+    "name": "-X/-X",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/XX.115044.3.lua",
+    "json_path": "ObjectStates/179/ContainedObjects/0",
+    "guid": "115044",
+    "name": "+X/+X",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/XX.115044.3.state.txt",
+    "json_path": "ObjectStates/179/ContainedObjects/0",
+    "guid": "115044",
+    "name": "+X/+X",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/MTG_Treachery_Randomizer.7cd01b.lua",
+    "json_path": "ObjectStates/192/ContainedObjects/0",
+    "guid": "7cd01b",
+    "name": "MTG Treachery Randomizer",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/The_Blood_Empress_Identity_Leader_Uncommon.37817e.lua",
+    "json_path": "ObjectStates/192/ContainedObjects/0/ContainedObjects/1/ContainedObjects/0",
+    "guid": "37817e",
+    "name": "The Blood Empress\nIdentity — Leader\n[i]Uncommon[/i]",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/The_Chaos_Bringer_Identity_Leader_Uncommon.1254e2.lua",
+    "json_path": "ObjectStates/192/ContainedObjects/0/ContainedObjects/1/ContainedObjects/1",
+    "guid": "1254e2",
+    "name": "The Chaos Bringer\nIdentity — Leader\n[i]Uncommon[/i]",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/The_Gathering_Identity_Leader_Mythic.d8427d.lua",
+    "json_path": "ObjectStates/192/ContainedObjects/0/ContainedObjects/1/ContainedObjects/3",
+    "guid": "d8427d",
+    "name": "The Gathering\nIdentity — Leader\n[i]Mythic[/i]",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Her_Seedborn_Highness_Identity_Leader_Uncommon.2ceb28.lua",
+    "json_path": "ObjectStates/192/ContainedObjects/0/ContainedObjects/1/ContainedObjects/4",
+    "guid": "2ceb28",
+    "name": "Her Seedborn Highness\nIdentity — Leader\n[i]Uncommon[/i]",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/The_King_over_the_Scrapyard_Identity_Leader_Rare.9c31d6.lua",
+    "json_path": "ObjectStates/192/ContainedObjects/0/ContainedObjects/1/ContainedObjects/6",
+    "guid": "9c31d6",
+    "name": "The King over the Scrapyard\nIdentity — Leader\n[i]Rare[/i]",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/The_Old_Ruler_Identity_Leader_Uncommon.8f7df8.lua",
+    "json_path": "ObjectStates/192/ContainedObjects/0/ContainedObjects/1/ContainedObjects/7",
+    "guid": "8f7df8",
+    "name": "The Old Ruler\nIdentity — Leader\n[i]Uncommon[/i]",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/The_Queen_of_Light_Identity_Leader_Uncommon.4a9a17.lua",
+    "json_path": "ObjectStates/192/ContainedObjects/0/ContainedObjects/1/ContainedObjects/8",
+    "guid": "4a9a17",
+    "name": "The Queen of Light\nIdentity — Leader\n[i]Uncommon[/i]",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/The_Void_Tyrant_Identity_Leader_Rare.e4a187.lua",
+    "json_path": "ObjectStates/192/ContainedObjects/0/ContainedObjects/1/ContainedObjects/10",
+    "guid": "e4a187",
+    "name": "The Void Tyrant\nIdentity — Leader\n[i]Rare[/i]",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/The_Marshal_Identity_Guardian_Uncommon.99809a.lua",
+    "json_path": "ObjectStates/192/ContainedObjects/0/ContainedObjects/2/ContainedObjects/10",
+    "guid": "99809a",
+    "name": "The Marshal\nIdentity — Guardian\n[i]Uncommon[/i]",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/The_Summoner_Identity_Guardian_Rare.be1838.lua",
+    "json_path": "ObjectStates/192/ContainedObjects/0/ContainedObjects/2/ContainedObjects/13",
+    "guid": "be1838",
+    "name": "The Summoner\nIdentity — Guardian\n[i]Rare[/i]",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/The_Beastmaster_Identity_Assassin_Uncommon.a8422e.lua",
+    "json_path": "ObjectStates/192/ContainedObjects/0/ContainedObjects/3/ContainedObjects/1",
+    "guid": "a8422e",
+    "name": "The Beastmaster\nIdentity — Assassin\n[i]Uncommon[/i]",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/The_Bio-Engineer_Identity_Assassin_Mythic.5b3301.lua",
+    "json_path": "ObjectStates/192/ContainedObjects/0/ContainedObjects/3/ContainedObjects/2",
+    "guid": "5b3301",
+    "name": "The Bio-Engineer\nIdentity — Assassin\n[i]Mythic[/i]",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/The_War_Shaman_Identity_Assassin_Rare.47ceb9.lua",
+    "json_path": "ObjectStates/192/ContainedObjects/0/ContainedObjects/3/ContainedObjects/13",
+    "guid": "47ceb9",
+    "name": "The War Shaman\nIdentity — Assassin\n[i]Rare[/i]",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/The_Gatekeeper_Identity_Traitor_Uncommon.ed4631.lua",
+    "json_path": "ObjectStates/192/ContainedObjects/0/ContainedObjects/4/ContainedObjects/3",
+    "guid": "ed4631",
+    "name": "The Gatekeeper\nIdentity — Traitor\n[i]Uncommon[/i]",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/The_Grenadier_Identity_Traitor_Uncommon.c224ba.lua",
+    "json_path": "ObjectStates/192/ContainedObjects/0/ContainedObjects/4/ContainedObjects/4",
+    "guid": "c224ba",
+    "name": "The Grenadier\nIdentity — Traitor\n[i]Uncommon[/i]",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/The_Wearer_of_Masks_Identity_Traitor_Mythic.e8fe44.lua",
+    "json_path": "ObjectStates/192/ContainedObjects/0/ContainedObjects/4/ContainedObjects/10",
+    "guid": "e8fe44",
+    "name": "The Wearer of Masks\nIdentity — Traitor\n[i]Mythic[/i]",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Reds_Hand_Cards_counter.cbd824.lua",
+    "json_path": "ObjectStates/193",
+    "guid": "cbd824",
+    "name": "Red's Hand Cards counter",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Reds_Hand_Cards_counter.cbd824.state.txt",
+    "json_path": "ObjectStates/193",
+    "guid": "cbd824",
+    "name": "Red's Hand Cards counter",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/Whites_Hand_Cards_counter.ed7f56.lua",
+    "json_path": "ObjectStates/194",
+    "guid": "ed7f56",
+    "name": "White's Hand Cards counter",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Whites_Hand_Cards_counter.ed7f56.state.txt",
+    "json_path": "ObjectStates/194",
+    "guid": "ed7f56",
+    "name": "White's Hand Cards counter",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/Planes_Phenomena.23c2f7.lua",
+    "json_path": "ObjectStates/223/ContainedObjects/0",
+    "guid": "23c2f7",
+    "name": "Planes & Phenomena",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/MTG_Deck_Loader.91e680.lua",
+    "json_path": "ObjectStates/224/ContainedObjects/0",
+    "guid": "91e680",
+    "name": "MTG Deck Loader",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/MTG_Deck_Loader.91e680.xml",
+    "json_path": "ObjectStates/224/ContainedObjects/0",
+    "guid": "91e680",
+    "name": "MTG Deck Loader",
+    "type": "XmlUI"
+  },
+  {
+    "file": "objects/Greens_Hand_Cards_counter.c87c8f.lua",
+    "json_path": "ObjectStates/225",
+    "guid": "c87c8f",
+    "name": "Green's Hand Cards counter",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Greens_Hand_Cards_counter.c87c8f.state.txt",
+    "json_path": "ObjectStates/225",
+    "guid": "c87c8f",
+    "name": "Green's Hand Cards counter",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/Blues_Hand_Cards_counter.6d88d4.lua",
+    "json_path": "ObjectStates/227",
+    "guid": "6d88d4",
+    "name": "Blue's Hand Cards counter",
+    "type": "LuaScript"
+  },
+  {
+    "file": "objects/Blues_Hand_Cards_counter.6d88d4.state.txt",
+    "json_path": "ObjectStates/227",
+    "guid": "6d88d4",
+    "name": "Blue's Hand Cards counter",
+    "type": "LuaScriptState"
+  },
+  {
+    "file": "objects/MTG_DeckDraftCube_Importer.c5addf.lua",
+    "json_path": "ObjectStates/229",
+    "guid": "c5addf",
+    "name": "MTG Deck/Draft/Cube Importer",
+    "type": "LuaScript"
+  }
+]

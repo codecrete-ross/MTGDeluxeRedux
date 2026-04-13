@@ -1,0 +1,1 @@
+{"autoActivateCounter":false,"autoActivateDFC":true,"autoActivateModule":true,"autoActivateOwnership":false,"autoActivatePlayerSettings":[],"autoActivatePlusOne":false,"autoActivatePowTou":false}
