@@ -1429,14 +1429,30 @@ Importer=setmetatable({
     -- qTbl.name=encodeString(qTbl.name)
     qTbl.name=qTbl.name:gsub('%W','')
     WebRequest.get('http://api.scryfall.com/cards/named?fuzzy='..qTbl.name,function(wr)
+      if wr.error then
+        printToColor('Network error: '..(wr.error or 'unknown'),qTbl.color,{0.8,0,0})
+        endLoop()
+        return
+      end
       if wr.text:match('"object": "error"') then
         printToColor(wr.text:match('"details": "(.-)"'),qTbl.color,{0.8,0,0})
         endLoop()
       else
         local cardName=wr.text:match('"name":"(.-)"')
+        if cardName == nil then
+          printToColor('Could not parse card name from response',qTbl.color,{0.8,0,0})
+          endLoop()
+          return
+        end
         printToAll('\n[i]'..cardName..'[/i] format legality:')
         printToAll('----------------------')
-        for f,l in pairs(JSONdecode(wr.text:match('"legalities":({[^}]+})')))do
+        local ok, legalities = pcall(JSONdecode, wr.text:match('"legalities":({[^}]+})'))
+        if not ok or legalities == nil then
+          printToColor('Could not parse legalities',qTbl.color,{0.8,0,0})
+          endLoop()
+          return
+        end
+        for f,l in pairs(legalities)do
           if l:match('not') then
             printToAll(f..': [ff0000]'..l:gsub('_',' ')..'[-]')
           else
@@ -1454,14 +1470,30 @@ Importer=setmetatable({
     -- qTbl.name=encodeString(qTbl.name)
     qTbl.name=qTbl.name:gsub('%W','')
     WebRequest.get('http://api.scryfall.com/cards/named?fuzzy='..qTbl.name,function(wr)
+      if wr.error then
+        printToColor('Network error: '..(wr.error or 'unknown'),qTbl.color,{0.8,0,0})
+        endLoop()
+        return
+      end
       if wr.text:match('"object": "error"') then
         printToColor(wr.text:match('"details": "(.-)"'),qTbl.color,{0.8,0,0})
         endLoop()
       else
         local cardName=wr.text:match('"name":"(.-)"')
+        if cardName == nil then
+          printToColor('Could not parse card name from response',qTbl.color,{0.8,0,0})
+          endLoop()
+          return
+        end
         printToAll('\n[i]'..cardName..'[/i] format legality:')
         printToAll('----------------------')
-        for f,l in pairs(JSONdecode(wr.text:match('"legalities":({[^}]+})')))do
+        local ok, legalities = pcall(JSONdecode, wr.text:match('"legalities":({[^}]+})'))
+        if not ok or legalities == nil then
+          printToColor('Could not parse legalities',qTbl.color,{0.8,0,0})
+          endLoop()
+          return
+        end
+        for f,l in pairs(legalities)do
           if l:match('not') then
             printToAll(f..': [ff0000]'..l:gsub('_',' ')..'[-]')
           else
@@ -1479,6 +1511,11 @@ Importer=setmetatable({
     -- qTbl.name=encodeString(qTbl.name)
     qTbl.name=qTbl.name:gsub('%W','')
     WebRequest.get('https://api.scryfall.com/cards/named?format=text&fuzzy='..qTbl.name,function(wr)
+        if wr.error then
+          printToColor('Network error: '..(wr.error or 'unknown'),qTbl.color,{0.8,0,0})
+          endLoop()
+          return
+        end
         if qTbl.target then qTbl.target.setDescription(wr.text)
         else broadcastToAll(wr.text)end
         endLoop()end)end,
@@ -1488,13 +1525,34 @@ Importer=setmetatable({
     -- qTbl.name=encodeString(qTbl.name)
     qTbl.name=qTbl.name:gsub('%W','')
     WebRequest.get('https://api.scryfall.com/cards/named?fuzzy='..qTbl.name,function(wr)
-      local cardDat = JSONdecode(wr.text)
+      if wr.error then
+        broadcastToColor('Network error: '..(wr.error or 'unknown'),qTbl.color,{0.8,0,0})
+        endLoop()
+        return
+      end
+      local ok, cardDat = pcall(JSONdecode, wr.text)
+      if not ok or cardDat == nil then
+        broadcastToColor('Could not parse card data',qTbl.color,{0.8,0,0})
+        endLoop()
+        return
+      end
       if cardDat.object=="error" then
         broadcastToColor(cardDat.details,qTbl.color,{0.9,0.9,0.9})
         endLoop()
       elseif cardDat.object=="card" then
         WebRequest.get(cardDat.rulings_uri,function(wr)
-          local data,text=JSONdecode(wr.text),'[00cc88]'
+          if wr.error then
+            broadcastToColor('Network error fetching rulings: '..(wr.error or 'unknown'),qTbl.color,{0.8,0,0})
+            endLoop()
+            return
+          end
+          local ok2, data = pcall(JSONdecode, wr.text)
+          if not ok2 or data == nil then
+            broadcastToColor('Could not parse rulings data',qTbl.color,{0.8,0,0})
+            endLoop()
+            return
+          end
+          local text='[00cc88]'
           if data.object=='list' then
             data=data.data
           end

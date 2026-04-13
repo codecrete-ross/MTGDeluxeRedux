@@ -833,11 +833,11 @@ function M.deck(color, data, next)
 
   local player = Player[color]
   local hand = player.getHandTransform(1)
-	hand.position = hand.position + hand.forward:scale(2.5)
   if hand == nil then
     broadcastToColor('You need to take a seat for your deck to be generated', color, 'Red')
     return
   end
+	hand.position = hand.position + hand.forward:scale(2.5)
 
   data.hand = hand
   postJSON(BaseURL .. '/build', data, function(resp)
@@ -857,11 +857,11 @@ function M.draft(color, data, next)
   for _, seatedPlayer in ipairs(getSeatedPlayers()) do
     local player = Player[seatedPlayer]
     local hand = player.getHandTransform(1)
-		hand.position = hand.position + hand.forward:scale(2.5)
     -- Skip players that don't actually have a seat.
     if hand == nil then
       broadcastToColor('You need to take a seat for packs to be generated', seatedPlayer, 'Red')
     else
+      hand.position = hand.position + hand.forward:scale(2.5)
       table.insert(hands, {position = hand.position, forward = hand.forward, right = hand.right})
     end
   end
