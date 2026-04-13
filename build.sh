@@ -9,7 +9,7 @@ EMBED="python tools/embed_scripts.py"
 EXTRACT="python tools/extract_scripts.py"
 SAVE="MTGDeluxe.json"
 OUTPUT="build/output.json"
-TTS_MODS="$USERPROFILE/Documents/My Games/Tabletop Simulator/Mods/Workshop"
+TTS_MODS="${USERPROFILE:-C:/Users/$USERNAME}/Documents/My Games/Tabletop Simulator/Mods/Workshop"
 WORKSHOP_ID="2688047075"
 
 cmd_lint() {
