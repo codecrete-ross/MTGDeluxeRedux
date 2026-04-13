@@ -179,6 +179,7 @@ end
 function move2TopLib(card, playerColor)
   enc = Global.getVar('Encoder')
   enc.call("APIobjDisableProp",{obj=card,propID=pID})
+  if tableGUIDs[playerColor] == nil or tableGUIDs[playerColor]["libraryZone"] == nil then return end
   local deckPos = tableGUIDs[playerColor]["libraryZone"].getPosition()
   local target = {x=deckPos.x, y=4.5, z=deckPos.z}    -- above deck
   card.clearButtons()
@@ -203,6 +204,7 @@ end
 function move2BotLib(card, playerColor)
   enc = Global.getVar('Encoder')
   enc.call("APIobjDisableProp",{obj=card,propID=pID})
+  if tableGUIDs[playerColor] == nil or tableGUIDs[playerColor]["libraryZone"] == nil then return end
   local deckPos = tableGUIDs[playerColor]["libraryZone"].getPosition()
   local target  = {x=deckPos.x, y=2.6, z=deckPos.z}    -- below deck
   card.clearButtons()
@@ -226,6 +228,7 @@ end
 function move2Grav(card, playerColor)
   enc = Global.getVar('Encoder')
   enc.call("APIobjDisableProp",{obj=card,propID=pID})
+  if tableGUIDs[playerColor] == nil or tableGUIDs[playerColor]["graveyard"] == nil then return end
   local gravPos = tableGUIDs[playerColor]["graveyard"].getPosition()
   local target  = {x=gravPos.x, y=4.5, z=gravPos.z}
   card.clearButtons()

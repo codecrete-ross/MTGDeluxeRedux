@@ -187,6 +187,7 @@ function toggleStatus(obj,ply,alt,key)
   enc = Global.getVar('Encoder')
   if enc ~= nil then
     local data   = enc.call("APIobjGetPropData",{obj=obj,propID=pID})
+    if data == nil then return end
     local activeIcons = data['activeIcons']
 
     -- booleans

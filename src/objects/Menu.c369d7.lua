@@ -149,6 +149,7 @@ function createMenu(t)
       }
 
       onProps=enc.call("APIobjGetProps",{obj=o})
+      if onProps == nil then onProps = {} end
 
       local nOrder = 0
       for i,v in pairs(propOrder) do
