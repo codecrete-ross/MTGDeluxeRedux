@@ -60,6 +60,129 @@ else
   -- assets = require 'local_assets'
 end
 
+CHARACTER_GUIDS = {
+    Blue = 'aa5a55', Red = 'b99233', Green = '5c6bc5', White = 'd2803f',
+}
+COMMAND_ZONE_GUIDS = {
+    Blue  = {standard = '8a7324', partner = '33a8d8', bag = '8b4689'},
+    Green = {standard = '5667d8', partner = '26f103', bag = 'e8f4aa'},
+    Red   = {standard = 'd3458b', partner = '63026f', bag = 'af35b8'},
+    White = {standard = '5a046b', partner = '187eab', bag = '8b403a'},
+}
+LIBRARY_OBJ_GUIDS = {
+    Blue = '558c45', Green = '29a314', Red = '7f443e', White = '43b76f',
+}
+LIBRARY_SNAP_LOCAL = {-0.9782, 0.1, 0.1521}
+
+function placeCommandersOnCZ(cz, commanders, cmdCount)
+    if not cz or cz.isDestroyed() then return end
+    if not commanders or commanders.isDestroyed() then return end
+    local snaps = cz.getSnapPoints()
+    if not snaps or #snaps == 0 then return end
+
+    if cmdCount == 1 then
+        -- Single commander → slot 1
+        local slotPos = cz.positionToWorld(snaps[1].position)
+        slotPos.y = slotPos.y + 2
+        commanders.setPositionSmooth(slotPos)
+        return
+    end
+
+    -- Partner: move stack to slot 2, then split one card off to slot 1
+    local slot2Pos = cz.positionToWorld(snaps[2].position)
+    slot2Pos.y = slot2Pos.y + 2
+    commanders.setPositionSmooth(slot2Pos)
+
+    if #snaps >= 2 then
+        Wait.condition(function()
+            if commanders and not commanders.isDestroyed() and commanders.type == 'Deck' then
+                local slot1Pos = cz.positionToWorld(snaps[1].position)
+                slot1Pos.y = slot1Pos.y + 2
+                commanders.takeObject({index = 0, position = slot1Pos})
+                -- remainder stays at slot 2
+            end
+        end, function()
+            return not commanders.isSmoothMoving()
+        end)
+    end
+end
+
+function placeTokensNearLibrary(tokens, libObj)
+    if not tokens or tokens.isDestroyed() then return end
+    if not libObj then return end
+
+    -- Place token stack below library (toward board edge, away from center)
+    local libSnapWorld = libObj.positionToWorld(LIBRARY_SNAP_LOCAL)
+    local awayFromCenter = (libSnapWorld.z > 0) and 4 or -4
+    local tokenPos = Vector(libSnapWorld.x, libSnapWorld.y + 2, libSnapWorld.z + awayFromCenter)
+    tokens.setPositionSmooth(tokenPos)
+end
+
+function setupCommanderBoard(tagged, playerColor)
+    local libObj = LIBRARY_OBJ_GUIDS[playerColor] and getObjectFromGUID(LIBRARY_OBJ_GUIDS[playerColor])
+
+    -- Move main deck to library snap point and shuffle
+    if tagged.deck and libObj then
+        local libPos = libObj.positionToWorld(LIBRARY_SNAP_LOCAL)
+        libPos.y = libPos.y + 2
+        tagged.deck.setPositionSmooth(libPos)
+        tagged.deck.shuffle()
+    end
+
+    -- Place tokens near library
+    if tagged.tokens and libObj then
+        placeTokensNearLibrary(tagged.tokens, libObj)
+    end
+
+    if not tagged.commander then return end
+
+    local commanders = tagged.commander
+    local cmdCount = 1
+    if commanders.type == 'Deck' then
+        cmdCount = commanders.getQuantity()
+    end
+
+    local czInfo = COMMAND_ZONE_GUIDS[playerColor]
+    if not czInfo then return end
+
+    local usePartner = (cmdCount >= 2)
+    local czKey = usePartner and 'partner' or 'standard'
+    local bag = getObjectFromGUID(czInfo.bag)
+    if not bag then return end
+
+    -- Stash character piece into CZ bag
+    local charGUID = CHARACTER_GUIDS[playerColor]
+    local charPiece = charGUID and getObjectFromGUID(charGUID)
+    local charPos, charRot
+    if charPiece then
+        charPos = charPiece.getPosition()
+        charRot = charPiece.getRotation()
+        bag.putObject(charPiece)
+    end
+
+    -- Check if the right CZ is already on the board
+    local cz = getObjectFromGUID(czInfo[czKey])
+    if cz then
+        -- CZ already out, place commanders immediately
+        placeCommandersOnCZ(cz, commanders, cmdCount)
+    elseif charPos then
+        -- Take CZ from bag — callback fires when CZ is ready
+        bag.takeObject({
+            guid = czInfo[czKey],
+            position = charPos,
+            rotation = charRot,
+            smooth = false,
+            callback_function = function(spawnedCZ)
+                Wait.condition(function()
+                    placeCommandersOnCZ(spawnedCZ, commanders, cmdCount)
+                end, function()
+                    return not spawnedCZ.loading_custom
+                end)
+            end,
+        })
+    end
+end
+
 local modal = require("modal")
 local utils = require("utils")
 
@@ -787,6 +910,8 @@ local function callback(resp, player, reqType, next)
 
   broadcastToColor('Rendering ' .. reqType .. '...', player.color, 'Yellow')
 
+  local tagged = {deck = nil, commander = nil, tokens = nil}
+  local allSpawned = {}
   for _, obj in ipairs(split_lines(resp.text)) do
 		local pos=nil
 		if reqType=='cube' then
@@ -800,11 +925,42 @@ local function callback(resp, player, reqType, next)
 			end
 		end
 
+		local spawned
 		if pos then
-			spawnObjectJSON({json = obj, position=pos})
+			spawned = spawnObjectJSON({json = obj, position=pos})
 		else
-			spawnObjectJSON({json = obj})
+			spawned = spawnObjectJSON({json = obj})
 		end
+
+		if spawned and reqType == 'deck' then
+			local name = spawned.getName():lower()
+			if name:find('commander', 1, true) then
+				tagged.commander = spawned
+			elseif name:find('token', 1, true) then
+				tagged.tokens = spawned
+			else
+				tagged.deck = tagged.deck or spawned
+			end
+		end
+
+		if spawned then table.insert(allSpawned, spawned) end
+  end
+
+  if reqType == 'deck' then
+    -- Fallback: single commander card won't have "commander" in nickname
+    if not tagged.commander then
+      for _, obj in ipairs(allSpawned) do
+        if obj ~= tagged.deck and obj ~= tagged.tokens then
+          if obj.type == 'Card' then
+            tagged.commander = obj
+            break
+          end
+        end
+      end
+    end
+    Wait.frames(function()
+      setupCommanderBoard(tagged, player.color)
+    end, 1)
   end
 end
 

@@ -12,7 +12,7 @@ Every bug verified by reading actual source code. False positives removed.
 | 2 | `Greens_Command_Zone.5667d8.lua` (and all 8 CZ scripts) | 5, 15 | Saves `{value1,...}` but loads into `value` — runtime code reads `value1` which is nil after reload. **Root cause of undo/rewind state loss.** |
 | 3 | `Card_Importer.d936a8.lua` | 1431-1437 | No `wr.is_error` check. If network fails, `wr.text` is nil → crash at line 1432 `wr.text:match(...)`. On success, `cardName` from `match()` concatenated without nil check at 1437. |
 | 4 | `Card_Importer.d936a8.lua` | 1456-1462 | Same pattern as #3 (copy-pasted Legal function). |
-| 5 | `MTG_Deck_Loader.91e680.lua` | 1512-1515 | `Content-Disposition` header nil → `string.find(nil,...)` crash. No `webReturn.error` check either. |
+| ~~5~~ | ~~`MTG_Deck_Loader.91e680.lua`~~ | — | ~~Resolved: importer removed from mod (broken XML/Lua mismatches).~~ |
 | 6 | `MTG_DeckDraftCube_Importer.c5addf.lua` | 835-837 | `hand = player.getHandTransform(1)` then `hand.position` at 836 BEFORE nil check at 837. Crashes if player has no seat. |
 | 7 | `MTG_DeckDraftCube_Importer.c5addf.lua` | 859-862 | Same hand dereference-before-nil-check in draft function. |
 
@@ -61,7 +61,7 @@ Every bug verified by reading actual source code. False positives removed.
 | Bug #11 (high) | `Keywords.ae12d3.lua:193-206` | Valid Lua. Agent miscounted `end` blocks due to misleading indentation. 4 blocks opened (A/B/C/D), all properly closed: C→199, D→205, B→206, A continues at elseif→209. |
 | Original #8 | `MTG_DeckDraftCube_Importer:837-866` | Wrong line numbers. No `resp.text`/`string.find` at those lines. |
 | Original #14 | `Global.-1.lua:484` | `button` param from TTS callback is always valid. |
-| Original #24 | `MTG_Deck_Loader.91e680.lua` | Line numbers wrong. Actual `JSONdecode` calls in this file use `pcall`. |
+| Original #24 | ~~`MTG_Deck_Loader.91e680.lua`~~ | Resolved: importer removed from mod. |
 | Original #27 | `Reds_Hand_Cards_counter:37` | Nil check at line 28 exits via `return true` before lines 37-38. |
 | Original #30 | `Keywords.ae12d3.lua:265` | Callers guarantee valid `obj`. |
 | Original #31 | `Custom_Dice.7fc114.lua:26` | `self.getValue()` is a reliable TTS built-in. |
@@ -80,7 +80,7 @@ Every bug verified by reading actual source code. False positives removed.
 
 ### Phase B — Import stability (network + nil crashes)
 4. **#3-4**: Card Importer: add `wr.is_error` checks and nil guard on `cardName`.
-5. **#5**: Deck Loader: check `webReturn.error` and `contentDisposition` for nil.
+5. ~~**#5**: Deck Loader~~ — Resolved: importer removed from mod.
 6. **#6-7**: Deck/Draft/Cube Importer: move nil check before hand dereference.
 7. **#14-15**: Wrap `JSONdecode()` calls in pcall.
 

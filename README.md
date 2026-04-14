@@ -18,7 +18,7 @@ The original mod has ~70k subscribers and is the most popular scripted MTG table
 
 All original features are intact:
 
-- 3 deck importers (Scryfall Card Importer, Omes Deck Loader, rikrassen Deck/Draft/Cube Importer)
+- 2 deck importers (Scryfall Card Importer, rikrassen Deck/Draft/Cube Importer)
 - 10+ supported deck sites (Moxfield, Archidekt, Scryfall, MTGGoldfish, TappedOut, Deckstats, CubeCobra, and more)
 - Scripted command zones with life, tax, commander damage, experience, energy, poison counters
 - Numpad keybinds: untap, draw, scry, mill, reveal, move to graveyard/exile/library
@@ -64,7 +64,6 @@ See [CLAUDE.md](CLAUDE.md) for the full dependency graph, Encoder API surface, a
 ## Credits
 
 - **Malixx** — original mod creator
-- **Omes** — MTG Deck Loader
 - **rikrassen** — MTG Deck/Draft/Cube Importer
 - **Azumet** — Card Importer (pi-modded)
 - **TyrantNomad** — Easy Modules Unified

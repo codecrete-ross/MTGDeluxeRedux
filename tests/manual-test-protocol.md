@@ -31,7 +31,9 @@ If this fails, the undo/rewind bug has regressed.
 | B1 | Import valid card | Card Importer: search "Lightning Bolt" | Card appears, no errors |
 | B2 | Import nonexistent card | Card Importer: search "Xyzzyplugh" | Error message, no crash |
 | B3 | Legalities check | Right-click imported card, check legalities | Formats listed, no crash |
-| B4 | Deck loader | Load a deck URL (e.g., moxfield/archidekt link) | Deck appears |
+| B4 | Deck import (DeckDraftCube) | Load a commander deck URL | Deck on library, CZ placed, commander in CZ slot |
+| B4b | Deck import (non-commander) | Load a non-commander deck URL | Deck on library, no CZ changes |
+| B4c | Partner commander | Load a partner commander deck URL | Partner CZ placed, both commanders in slots |
 | B5 | Draft without seat | Start draft while one player color is empty | Error message, no crash |
 
 ## Phase C — UI/Interaction (Bugs 10-13)

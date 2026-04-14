@@ -945,50 +945,36 @@
     "type": "LuaScript"
   },
   {
-    "file": "objects/MTG_Deck_Loader.91e680.lua",
-    "json_path": "ObjectStates/224/ContainedObjects/0",
-    "guid": "91e680",
-    "name": "MTG Deck Loader",
-    "type": "LuaScript"
-  },
-  {
-    "file": "objects/MTG_Deck_Loader.91e680.xml",
-    "json_path": "ObjectStates/224/ContainedObjects/0",
-    "guid": "91e680",
-    "name": "MTG Deck Loader",
-    "type": "XmlUI"
-  },
-  {
     "file": "objects/Greens_Hand_Cards_counter.c87c8f.lua",
-    "json_path": "ObjectStates/225",
+    "json_path": "ObjectStates/224",
     "guid": "c87c8f",
     "name": "Green's Hand Cards counter",
     "type": "LuaScript"
   },
   {
     "file": "objects/Greens_Hand_Cards_counter.c87c8f.state.txt",
-    "json_path": "ObjectStates/225",
+    "json_path": "ObjectStates/224",
     "guid": "c87c8f",
     "name": "Green's Hand Cards counter",
     "type": "LuaScriptState"
   },
   {
     "file": "objects/Blues_Hand_Cards_counter.6d88d4.lua",
-    "json_path": "ObjectStates/227",
+    "json_path": "ObjectStates/226",
     "guid": "6d88d4",
     "name": "Blue's Hand Cards counter",
     "type": "LuaScript"
   },
   {
     "file": "objects/Blues_Hand_Cards_counter.6d88d4.state.txt",
-    "json_path": "ObjectStates/227",
+    "json_path": "ObjectStates/226",
     "guid": "6d88d4",
     "name": "Blue's Hand Cards counter",
     "type": "LuaScriptState"
   },
   {
     "file": "objects/MTG_DeckDraftCube_Importer.c5addf.lua",
-    "json_path": "ObjectStates/229",
+    "json_path": "ObjectStates/228",
     "guid": "c5addf",
     "name": "MTG Deck/Draft/Cube Importer",
     "type": "LuaScript"

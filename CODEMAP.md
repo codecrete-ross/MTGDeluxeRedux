@@ -254,32 +254,9 @@ Three independent import systems, each with different capabilities.
 - **TRIAGE #15**: `JSONdecode()` on regex match that could return nil.
 - **TRIAGE #16**: `wr.text` used without `wr.is_error` check in Text function.
 
-### 3c. MTG Deck Loader (by Omes)
+### 3c. ~~MTG Deck Loader (by Omes)~~ — REMOVED
 
-**File:** `MTG_Deck_Loader.91e680.lua` (~82k chars), `MTG_Deck_Loader.91e680.xml`
-**GUID:** `91e680`
-
-**Trigger:** Physical button object. "Load Deck (URL)" or "Load Deck (Notebook)".
-
-**URL sources (7):** TappedOut, Archidekt, MTGGoldfish, Moxfield, DeckStats, Scryfall, Frogtown.me.
-
-**Text formats:** MTG Arena `.txt`, `.dec` format, MTGO simple format.
-
-**Card data:** Fetches from Scryfall API with language fallback system. Token auto-detection from oracle text.
-
-**Spawn positions (5 fixed):**
-| Position | Content |
-|----------|---------|
-| `{0.0, 1, 0.13}` | Main deck |
-| `{1.47, 1, 0.13}` | Double-faced cards |
-| `{-1.47, 1, 0.13}` | Sideboard |
-| `{0.73, 1, -0.83}` | Commander |
-| `{-0.73, 1, -0.83}` | Tokens |
-
-**Advanced settings** (XML panel): Card back URL, language, token buttons toggle, force redownload, PNG graphics.
-
-**Known bugs:**
-- **TRIAGE #5**: `Content-Disposition` header nil at line 1512 → `string.find(nil,...)` crash. No `webReturn.error` check.
+Removed due to broken XML/Lua mismatches that prevented the importer from functioning. The DeckDraftCube Importer covers all the same deck sites.
 
 ### 3d. Deck/Draft/Cube Importer (by rikrassen)
 
@@ -305,12 +282,13 @@ Three independent import systems, each with different capabilities.
 
 ### Importer comparison
 
-| Feature | Global Spawner | Card Importer | Deck Loader | DeckDraftCube |
-|---------|---------------|---------------|-------------|---------------|
-| Single card search | Yes (UI) | Yes (chat) | No | No |
-| Deck import | Basic (text) | 10+ sites | 7 sites | 7+ sites |
-| Draft/Cube | No | No | No | Yes |
-| Token search | Auto (all_parts) | Oracle parsing | Oracle parsing | Backend |
+| Feature | Global Spawner | Card Importer | DeckDraftCube |
+|---------|---------------|---------------|---------------|
+| Single card search | Yes (UI) | Yes (chat) | No |
+| Deck import | Basic (text) | 10+ sites | 7+ sites |
+| Draft/Cube | No | No | Yes |
+| Token search | Auto (all_parts) | Oracle parsing | Backend |
+| Commander auto-setup | No | No | Yes |
 | Encoder integration | No | Yes (buttons) | No | No |
 | Error handling | Basic | pcall + retry | Lock + timeout | Modal validation |
 
@@ -639,7 +617,7 @@ End-to-end flow from import to gameplay:
 
 ```
 1. IMPORT
-   Card Importer / Deck Loader / DeckDraftCube → Scryfall API
+   Card Importer / DeckDraftCube → Scryfall API
    → spawnObjectJSON() creates TTS Card with:
      - Name: "CardName\nType Line [CMC]CMC"
      - Description: Oracle text + P/T
@@ -879,7 +857,7 @@ Coin flips and labeled dice. Same pattern as Custom Dice.
 | 23 | `TyrantNomads.b93b40.lua` | Renamed/removed variables |
 | 23 | `MTG_Treachery_Randomizer.7cd01b.lua` | Undefined UI state variables |
 | 18 | `11.7c9dfd.lua` | Undefined `f_color`, `labelP`, `labelT` throughout |
-| 17 | `MTG_Deck_Loader.91e680.lua` | Network error handling gaps |
+| 17 | ~~`MTG_Deck_Loader.91e680.lua`~~ | Removed (was broken) |
 | 16 | `Menu.c369d7.lua` | Shadowed variables |
 | 13 | `Encoder.02e062.lua` | Shadowed variables in save/load |
 
@@ -911,7 +889,6 @@ Global.-1.lua ──────→ Encoder (02e062) ←──── Card_Import
     │                      ├── Menu (c369d7)          │
     │                      └── Is_it_a_token (716ee6) │
     │                                                 │
-    ├── Deck_Loader (91e680)     [standalone]         │
     ├── DeckDraftCube (c5addf)   [standalone]         │
     └── data{} ──→ per-player GUIDs (36 lookups)      │
                                                       │

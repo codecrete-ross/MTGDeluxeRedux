@@ -67,9 +67,8 @@ The project uses [selene](https://github.com/Kampfkarren/selene) for static anal
 | -1 | `global/Global.-1.lua` | Main entry point: builds UI, registers zones, keybinds |
 | b93b40 | `TyrantNomads_Easy_Modules_Unified` | Modular game framework (largest script, 113k chars) |
 | d936a8 | `Card_Importer_314159265358` | Scryfall-based card importer (85k chars) |
-| 91e680 | `MTG_Deck_Loader` | Omes's deck loader/importer (82k chars) |
 | 02e062 | `Encoder` | Encoding utility (45k chars) |
-| c5addf | `MTG_DeckDraftCube_Importer` | rikrassen's deck/draft/cube importer (25k chars) |
+| c5addf | `MTG_DeckDraftCube_Importer` | rikrassen's deck/draft/cube importer (25k chars); auto-detects commander decks and sets up command zones |
 | 26f103, 33a8d8, 63026f, 187eab | `*_Command_Zone_Partner` | Command zones (Partner variant, ~11k each) |
 | 5667d8, 8a7324, d3458b, 5a046b | `*_Command_Zone` | Command zones (standard, ~7k each) |
 | cbd824, ed7f56, c87c8f, 6d88d4 | `*_Hand_Cards_counter` | Hand card counters (~10k each) |
