@@ -6,6 +6,10 @@ version_string = "No longer save styles."
 change_log = [[NEW functions remove need for spawning zones~
 ]]
 
+-- Dirty-flag cache for onSave: skip serialization when nothing changed.
+local save_dirty = true
+local cached_save = ""
+
 --Important URLs for tracking updates, as-well-as downloading xml menus for the encoder.
 URLS={
   ENCODER='https://raw.githubusercontent.com/Jophire/Tabletop-Simulator-Workshop-Items/master/Encoder/Encoder%20Core.lua',
@@ -134,10 +138,17 @@ function onLoad(saved_data)
   --Load up the save data.
   if saved_data ~= nil and saved_data ~= "" then
     loaded_data = JSON.decode(saved_data)
+    -- Backward compat: old saves (format v1) have JSON strings per item,
+    -- new saves (format v2) have tables. decode_if_string handles both.
+    local function decode_if_string(val)
+      if type(val) == "string" and val ~= "" then return JSON.decode(val)
+      elseif type(val) == "table" then return val
+      else return nil end
+    end
     if loaded_data.properties ~= nil then
       for i,v in pairs(loaded_data.properties) do
         if v ~= nil and v ~= "" then
-          Properties[i] = JSON.decode(v)
+          Properties[i] = decode_if_string(v)
           Properties[i].funcOwner = getObjectFromGUID(Properties[i].funcOwner)
           local k = i
           Wait.condition(
@@ -153,7 +164,7 @@ function onLoad(saved_data)
     if loaded_data.zones ~= nil then
       for k,v in pairs(loaded_data.zones) do
         if v ~= nil and v~= "" then
-          Zones[k] = JSON.decode(v)
+          Zones[k] = decode_if_string(v)
           Zones[k].funcOwner = getObjectFromGUID(Zones[k].funcOwner)
           local i = k
           Wait.condition(
@@ -167,7 +178,7 @@ function onLoad(saved_data)
     if loaded_data.values ~= nil then
       for i,v in pairs(loaded_data.values) do
         if i ~= nil and v ~= nil and v ~= "" then
-          Values[i] = JSON.decode(v)
+          Values[i] = decode_if_string(v)
           if Values[i].validate == nil then
             buildValueValidationFunction(i)
           end
@@ -175,12 +186,12 @@ function onLoad(saved_data)
       end
     end
     if loaded_data.players ~= nil then
-      Players = JSON.decode(loaded_data.players)
+      Players = decode_if_string(loaded_data.players)
     end
     if loaded_data.cards ~= nil then
       for i,v in pairs(loaded_data.cards) do
         if i ~= nil and v ~= nil and v ~= "" then
-          EncodedObjects[i] = JSON.decode(v)
+          EncodedObjects[i] = decode_if_string(v)
           EncodedObjects[i].this = getObjectFromGUID(i)
           if EncodedObjects[i].this == nil then
             EncodedObjects[i] = nil
@@ -195,7 +206,7 @@ function onLoad(saved_data)
       CORE_VALUE.menu_count = 0
       for i,v in pairs(loaded_data.menus) do
         if i ~= nil and v ~= nil and v ~= "" then
-          Menus[i] = JSON.decode(v)
+          Menus[i] = decode_if_string(v)
           Menus[i].funcOwner = getObjectFromGUID(Menus[i].funcOwner)
           local k = i
           Wait.condition(
@@ -279,56 +290,91 @@ end
 -- Saves core data on save triggers.
 ------------------------------------
 function onSave()
-  local data_to_save = {}
-  data_to_save["cards"] = {}
-  data_to_save["properties"] = {}
-  data_to_save["zones"] = {}
-  data_to_save["values"] = {}
-  data_to_save["players"] = JSON.encode(Players)
-  data_to_save["menus"] = {}
+  if not save_dirty then return cached_save end
 
-  for i,v in pairs(EncodedObjects) do
-    --Removing Object reference before encoding.
-    EncodedObjects[i].this = getObjectFromGUID(i)
-    if EncodedObjects[i].this ~= nil then
-      local tempThis = EncodedObjects[i].this
-      EncodedObjects[i].this = ""
-      data_to_save["cards"][i] = JSON.encode(EncodedObjects[i])
-      EncodedObjects[i].this = tempThis
+  local data_to_save = {
+    cards = {},
+    zones = {},
+    properties = {},
+    values = {},
+    menus = {},
+    format_version = 2
+  }
+
+  -- Cards: verify existence, temporarily strip object reference for serialization
+  local card_refs = {}
+  for guid, rec in pairs(EncodedObjects) do
+    rec.this = getObjectFromGUID(guid)
+    if rec.this ~= nil then
+      card_refs[guid] = rec.this
+      rec.this = nil
+      data_to_save.cards[guid] = rec
     end
   end
-  for i,v in pairs(Zones) do
-    if Zones[i].funcOwner ~= nil then
-      local tempThis = Zones[i].funcOwner
-      Zones[i].funcOwner = Zones[i].funcOwner.getGUID()
-      data_to_save["zones"][i] = JSON.encode(Zones[i])
-      Zones[i].funcOwner = tempThis
+
+  -- Zones: temporarily replace object ref with GUID string
+  local zone_refs = {}
+  for id, z in pairs(Zones) do
+    if z.funcOwner ~= nil then
+      zone_refs[id] = z.funcOwner
+      z.funcOwner = z.funcOwner.getGUID()
     end
+    data_to_save.zones[id] = z
   end
-  for i,v in pairs(Properties) do
-    --Removing Object reference before encoding.
-    if Properties[i].funcOwner ~= nil then
-      local tempThis = Properties[i].funcOwner
-      Properties[i].funcOwner = Properties[i].funcOwner.getGUID()
-      data_to_save["properties"][i] = JSON.encode(Properties[i])
-      Properties[i].funcOwner = tempThis
+
+  -- Properties: same pattern
+  local prop_refs = {}
+  for id, p in pairs(Properties) do
+    if p.funcOwner ~= nil then
+      prop_refs[id] = p.funcOwner
+      p.funcOwner = p.funcOwner.getGUID()
     end
+    data_to_save.properties[id] = p
   end
-  for i,v in pairs(Values) do
-    local tempThis = Values[i].validate
-    Values[i].validate = ''
-    data_to_save["values"][i] = JSON.encode(Values[i])
-    Values[i].validate = tempThis
+
+  -- Values: strip validate function (can't serialize)
+  local val_refs = {}
+  for id, v in pairs(Values) do
+    val_refs[id] = v.validate
+    v.validate = nil
+    data_to_save.values[id] = v
   end
-  for i,v in pairs(Menus) do
-    if Menus[i].funcOwner ~= nil then
-      local tempThis = Menus[i].funcOwner
-      Menus[i].funcOwner = Menus[i].funcOwner.getGUID()
-      data_to_save["menus"][i] = JSON.encode(Menus[i])
-      Menus[i].funcOwner = tempThis
+
+  -- Menus: same as zones
+  local menu_refs = {}
+  for id, m in pairs(Menus) do
+    if m.funcOwner ~= nil then
+      menu_refs[id] = m.funcOwner
+      m.funcOwner = m.funcOwner.getGUID()
     end
+    data_to_save.menus[id] = m
   end
+
+  -- Players: serialize directly as a table (no pre-encode)
+  data_to_save.players = Players
+
+  -- ONE JSON.encode call instead of ~101
   saved_data = JSON.encode(data_to_save)
+
+  -- Restore non-serializable references
+  for guid, ref in pairs(card_refs) do
+    EncodedObjects[guid].this = ref
+  end
+  for id, ref in pairs(zone_refs) do
+    Zones[id].funcOwner = ref
+  end
+  for id, ref in pairs(prop_refs) do
+    Properties[id].funcOwner = ref
+  end
+  for id, ref in pairs(val_refs) do
+    Values[id].validate = ref
+  end
+  for id, ref in pairs(menu_refs) do
+    Menus[id].funcOwner = ref
+  end
+
+  cached_save = saved_data
+  save_dirty = false
   return saved_data
 end
 
@@ -406,6 +452,7 @@ end
 -- NEW- Registers each players hands as a zone for the encoder to track.
 -- This is used to more reliably hide/reveal card buttons as it transitions zones.
 function buildZones()
+  save_dirty = true
   local hands = {}
   local color = nil
   for k,v in pairs(Hands.getHands()) do
@@ -551,6 +598,7 @@ end
 
 -- If the encoder is deleted, make sure to cleanup.
 function encodeObject(o)
+  save_dirty = true
   if o.getVar('noencode') == true then
     return false
   end
@@ -574,6 +622,7 @@ function encodeObject(o)
 end
 --Encodes a given player color, preping them for use with the api.
 function encodePlayer(c)
+  save_dirty = true
   if Players[c] == nil then
     Players[c] = {
       this = c,
@@ -689,6 +738,7 @@ end
 --Safety button in the event that an api user does not add a
 -- way to give back control of buttons to the encoder.
 function closeEditor(o)
+  save_dirty = true
   if type(o) == 'String' then
     Players[o].editing = nil
   else
@@ -699,6 +749,7 @@ end
 
 --Disables encoding of a card.
 function disableEncoding(o,p)
+  save_dirty = true
   EncodedObjects[o.getGUID()].disable = true
   o.setName(EncodedObjects[o.getGUID()].oName)
   local selection =Player[p].getSelectedObjects()
@@ -719,6 +770,7 @@ function disableEncoding(o,p)
 end
 --Flips the menu for the front face to the backface and reverse.
 function flipMenu(o,p)
+  save_dirty = true
   local flip = EncodedObjects[o.getGUID()].flip
   if flip ~= 1 then
     EncodedObjects[o.getGUID()].flip = 1
@@ -741,6 +793,7 @@ function flipMenu(o,p)
 end
 --Turn target property on or off, calling the relevant Module functions.
 function toggleProperty(o,p)
+  save_dirty = true
   if EncodedObjects[o.getGUID()] ~= nil then
     local prop = EncodedObjects[o.getGUID()].encoded[p]
     if prop == nil then
@@ -827,6 +880,7 @@ not all of the values are required for every API function.
   {propID='internalname',name='Button name',values={list of values},funcOwner=obj,callOnActivate=boolean,activateFunc='function name'}
 ]]
 function APIregisterProperty(p)
+  save_dirty = true
 --[[propID = internal name,
   name = external name,
   values = {},  --List of Values this property calls on. DOES NOT GET REGISTERED FROM HERE.
@@ -915,6 +969,7 @@ end
     'color' --Player colors
 ]]
 function APIregisterValue(p)
+  save_dirty = true
   --if Values[p.valueID] == nil then
     Values[p.valueID] = {}
     Values[p.valueID]['default']= p.default
@@ -941,6 +996,7 @@ end
 --#MENU FUNCTIONS
 --[[Register a new menu. ]]
 function APIregisterMenu(p)
+  save_dirty = true
   Menus[p.menuID] = {
     menuID = p.menuID,
     funcOwner = p.funcOwner,
@@ -971,6 +1027,7 @@ function APIobjGetMenuData(p)
   end
 end
 function APIobjSetMenuData(p)
+  save_dirty = true
   local target = p.obj.getGUID()
   if EncodedObjects[target] ~= nil then
     if EncodedObjects[target].menus[p.menuID] == nil then
@@ -988,6 +1045,7 @@ function APIobjGetMenus(p)
   end
 end
 function APIobjToggleMenu(p)
+  save_dirty = true
   local target = p.obj.getGUID()
   if EncodedObjects[target] ~= nil then
     if EncodedObjects[target].menus[p.menuID] == nil then
@@ -1092,6 +1150,7 @@ function APIobjDisabled(p)
   return false
 end
 function APIobjReset(p)
+  save_dirty = true
   local target = p.obj.getGUID()
   if EncodedObjects[target] ~= nil then
     for k,v in pairs(EncodedObjects[target].encoded) do
@@ -1101,6 +1160,7 @@ function APIobjReset(p)
 end
 --To remove items accidentaly added.
 function APIobjRemove(p)
+  save_dirty = true
   p.obj.clearButtons()
   p.obj.clearInputs()
   p.obj.setVar("noencode","Will no longer be encoded.")
@@ -1110,6 +1170,7 @@ function APIobjRemove(p)
 end
 --Clones object p.obj data to p.clone
 function APIobjCloneData(p)
+  save_dirty = true
   local new_target = p.obj.getGUID()
   local target = p.data.getGUID()
   if EncodedObjects[target] ~= nil then
@@ -1121,6 +1182,7 @@ function APIobjCloneData(p)
   end
 end
 function APIobjUpdateThis(p)
+  save_dirty = true
   local target = p.obj.getGUID()
   if EncodedObjects[target] ~= nil then
     EncodedObjects[target].this = getObjectFromGUID(target)
@@ -1149,6 +1211,7 @@ function APIobjGetProps(p)
 end
 --Set a prop to active or not: {obj=obj,data={propID=bool}}
 function APIobjSetProps(p)
+  save_dirty = true
   local target = p.obj.getGUID()
   if EncodedObjects[target] ~= nil then
     EncodedObjects[target].encoded = p.data
@@ -1186,6 +1249,7 @@ function APIobjDisableProp(p)
 end
 --Rest Prop
 function APIobjResetProp(p)
+  save_dirty = true
   local target = p.obj.getGUID()
   if EncodedObjects[target] ~= nil then
     EncodedObjects[target].encoded[p.propID] = false
@@ -1210,12 +1274,14 @@ function APIobjGetValueData(p)
   end
 end
 function APIobjSetValueData(p)
+  save_dirty = true
   local target = p.obj.getGUID()
   if EncodedObjects[target] ~= nil and Values[p.valueID] ~= nil then
     EncodedObjects[target].values[p.valueID] = _G[p.valueID.."Validate"](p.data[p.valueID],EncodedObjects[target].values[p.valueID])
   end
 end
 function APIobjDefaultValue(p)
+  save_dirty = true
   local target = p.obj.getGUID()
   if EncodedObjects[target] ~= nil and  Values[p.valueID] ~= nil then
     EncodedObjects[target].values[p.valueID] = Values[p.valueID].default
@@ -1237,6 +1303,7 @@ function APIobjGetPropData(p)
   end
 end
 function APIobjSetPropData(p)
+  save_dirty = true
   local target = p.obj.getGUID()
   if EncodedObjects[target] ~= nil then
     for k,v in pairs(Properties[p.propID].values) do
@@ -1256,6 +1323,7 @@ function APIobjGetAllData(p)
 end
 --{obj=obj,data={valueID=value}}
 function APIobjSetAllData(p)
+  save_dirty = true
   local target = p.obj.getGUID()
   if EncodedObjects[target] ~= nil then
     for k,v in pairs(p.data) do
@@ -1298,6 +1366,7 @@ function APIplyGetProps(p)
 end
 --Set a prop to active or not: {ply=color,data={propID=bool}}
 function APIplySetProps(p)
+  save_dirty = true
   local target = p.ply
   if Players[target] ~= nil then
     Players[target].encoded = p.data
@@ -1337,12 +1406,14 @@ function APIplyGetValueData(p)
   end
 end
 function APIplySetValueData(p)
+  save_dirty = true
   local target = p.ply
   if Players[target] ~= nil and Values[p.valueID] ~= nil then
     Players[target].values[p.valueID] = _G[p.valueID.."Validate"](p.data[p.valueID],Players[target].values[p.valueID])
   end
 end
 function APIplyDefaultValue(p)
+  save_dirty = true
   local target = p.ply
   if Players[target] ~= nil and  Values[p.valueID] ~= nil then
     Players[target].values[p.valueID] = Values[p.valueID].default
@@ -1364,6 +1435,7 @@ function APIplyGetPropData(p)
   end
 end
 function APIplySetPropData(p)
+  save_dirty = true
   local target = p.ply
   if Players[target] ~= nil then
     for k,v in pairs(Properties[p.propID].values) do
@@ -1382,6 +1454,7 @@ function APIplyGetAllData(p)
 end
 --{ply=color,data={valueID=value}}
 function APIplySetAllData(p)
+  save_dirty = true
   local target = p.ply
   if Players[target] ~= nil then
     for k,v in pairs(p.data) do
@@ -1401,6 +1474,7 @@ end
 --sets current editing state, so that buttons don't overlap.
 --the p.propID that is called must have a function createButtons({obj=object being edited})
 function APIsetEditing(p)
+  save_dirty = true
   if p.obj ~= nil then
     EncodedObjects[p.obj.getGUID()].editing = p.propID
   else
@@ -1418,6 +1492,7 @@ function APIgetEditing(p)
 end
 --Clears the editing value to allow other objects to gain control of editing.
 function APIclearEditing(p)
+  save_dirty = true
   if p.obj ~= nil then
     EncodedObjects[p.obj.getGUID()].editing = nil
   else
@@ -1447,6 +1522,7 @@ end
 
 --MISC FUNCTIONS
 function APIdisableEncoding(p)
+  save_dirty = true
   if EncodedObjects[p.obj.getGUID()] ~= nil then
     EncodedObjects[p.obj.getGUID()].disable = true
     p.obj.clearButtons()
@@ -1454,6 +1530,7 @@ function APIdisableEncoding(p)
   end
 end
 function APIenableEncoding(p)
+  save_dirty = true
   if EncodedObjects[p.obj.getGUID()] ~= nil then
     EncodedObjects[p.obj.getGUID()].disable = false
 		buildButtons(p.obj)
@@ -1473,6 +1550,7 @@ end
 
 --CLEANUP
 function APIremoveProperty(p)
+  save_dirty = true
   Properties[p.propID] = nil
 	--updateUI()
 end
@@ -1495,6 +1573,7 @@ function deepcopy(orig)
 end
 
 function garbageCollect()
+  save_dirty = true
   for k,v in pairs(EncodedObjects) do
     if v.this == nil then
       if getObjectFromGUID(k) == nil then
