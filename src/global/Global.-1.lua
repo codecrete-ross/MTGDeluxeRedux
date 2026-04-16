@@ -57,6 +57,16 @@ function onload()
     end
   end,function() return Encoder~=nil end)
 
+  -- Disable TTS's 10s auto-checkpoints (cause host stutter on scripted tables).
+  -- We take explicit checkpoints at game events. The maintenance timer re-blocks
+  -- every 55s (before the 60s auto-expiry) and is free during idle play —
+  -- TTS only actually stores a state if something has changed.
+  local function refreshRewindBlock()
+    storeRewindState(function() end, true)
+  end
+  Wait.time(refreshRewindBlock, 55, -1)
+  refreshRewindBlock() -- block immediately on load
+
   -- 4pl specific vars
   revealNrow=12
   revealUp=20
@@ -2162,6 +2172,12 @@ function revealUntilType(deck,playerColor,searchTypes)
   end, nCards*drawDelay+0.75)
 end
 
+------------------------------- REWIND CHECKPOINTS -----------------------------
+-- Save a checkpoint at each turn change — natural undo boundary in MTG.
+function onPlayerTurnStart(player_color_start, player_color_previous)
+  storeRewindState(function() end, true)
+end
+
 --------------------------------- CHAT COMMANDS --------------------------------
 -- manage turns through chat commands
 function rollForFirst(pl)
@@ -2341,6 +2357,16 @@ function onChat(message, pl)
   end
   if message == 'roll for first' then
     rollForFirst(pl)
+    return false
+  end
+  if message == 'checkpoint' or message == 'save' then
+    storeRewindState(function(success, stored)
+      if stored then
+        pl.broadcast('Checkpoint saved.', {0.5, 1, 0.5})
+      else
+        pl.broadcast('No changes to save.', {0.7, 0.7, 0.7})
+      end
+    end, true)
     return false
   end
 end
